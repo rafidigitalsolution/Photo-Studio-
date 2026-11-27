@@ -1,0 +1,2975 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>অহিদুল ফটোগ্রাফি | 4K প্রো ফ্রেম, কোলাজ ও ব্যাকগ্রাউন্ড স্টুডিও</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Noto Serif Bengali"', 'serif'],
+                        script: ['"Galada"', 'cursive'],
+                        num: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        studio: {
+                            orange: '#FF5A00',
+                            orangeHover: '#E04F00',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 5.5s ease-in-out infinite',
+                        'page-enter': 'pageEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        'spin-slow': 'spin 28s linear infinite',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-7px)' },
+                        },
+                        pageEnter: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #FFF9F5;
+            color: #111827;
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        /* Glassmorphism Surfaces */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            border: 1px solid rgba(255, 255, 255, 0.94);
+            box-shadow: 0 18px 42px -15px rgba(255, 90, 0, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(18px) saturate(155%);
+            -webkit-backdrop-filter: blur(18px) saturate(155%);
+            border-bottom: 1px solid rgba(255, 90, 0, 0.14);
+        }
+
+        /* Interactive Studio Mode Cards */
+        .mode-card {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 248, 243, 0.86) 100%);
+            backdrop-filter: blur(24px) saturate(175%);
+            -webkit-backdrop-filter: blur(24px) saturate(175%);
+            border: 1.5px solid rgba(255, 255, 255, 0.98);
+            box-shadow: 0 22px 50px -18px rgba(17, 24, 39, 0.09), inset 0 1px 0 rgba(255, 255, 255, 1);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mode-card:hover {
+            border-color: rgba(255, 90, 0, 0.55);
+            transform: translateY(-7px);
+            box-shadow: 0 32px 66px -16px rgba(255, 90, 0, 0.24);
+        }
+
+        /* Smart Animated Studio Icon Showcase Box */
+        .studio-icon-stage {
+            width: 72px;
+            height: 72px;
+            border-radius: 1.35rem;
+            background: linear-gradient(145deg, #FF7124 0%, #FF5A00 55%, #E04B00 100%);
+            box-shadow: 0 14px 28px -8px rgba(255, 90, 0, 0.48), inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .mode-card:hover .studio-icon-stage {
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 18px 36px -8px rgba(255, 90, 0, 0.62), inset 0 1.5px 1px rgba(255, 255, 255, 0.6);
+        }
+
+        .studio-icon-stage::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -80%;
+            width: 55%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+            transform: rotate(25deg);
+            animation: iconSheen 4.2s ease-in-out infinite;
+        }
+
+        @keyframes iconSheen {
+            0%, 60% { left: -80%; }
+            100% { left: 160%; }
+        }
+
+        /* Custom SVG Icon Micro-Animations */
+        @keyframes bracketPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.91); opacity: 0.78; }
+        }
+        .anim-bracket {
+            transform-origin: center;
+            animation: bracketPulse 2.8s ease-in-out infinite;
+        }
+
+        @keyframes tileFloatA {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2.5px); }
+        }
+        @keyframes tileFloatB {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(2.5px); }
+        }
+        .anim-tile-a { animation: tileFloatA 3s ease-in-out infinite; }
+        .anim-tile-b { animation: tileFloatB 3s ease-in-out 0.6s infinite; }
+
+        @keyframes laserSweep {
+            0%, 100% { transform: translateY(-12px); opacity: 0.35; }
+            50% { transform: translateY(12px); opacity: 1; }
+        }
+        .anim-laser {
+            animation: laserSweep 2.4s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { transform: scale(0.75); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+        .anim-star {
+            transform-origin: center;
+            animation: starTwinkle 2s ease-in-out infinite;
+        }
+
+        .frame-gallery-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 28px -12px rgba(17, 24, 39, 0.08);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .frame-gallery-card:hover {
+            border-color: #FF5A00;
+            box-shadow: 0 22px 42px -12px rgba(255, 90, 0, 0.22);
+            transform: translateY(-4px);
+        }
+
+        .frame-gallery-card.selected-frame {
+            border: 2px solid #FF5A00;
+            box-shadow: 0 18px 36px -10px rgba(255, 90, 0, 0.28);
+        }
+
+        /* Signature Orange Buttons */
+        .btn-orange {
+            background: linear-gradient(135deg, #FF6D1F 0%, #FF5A00 100%);
+            color: #FFFFFF;
+            box-shadow: 0 12px 26px -8px rgba(255, 90, 0, 0.45);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-orange:hover {
+            background: linear-gradient(135deg, #FF5A00 0%, #DF4D00 100%);
+            transform: translateY(-1.5px);
+            box-shadow: 0 16px 32px -8px rgba(255, 90, 0, 0.56);
+        }
+        .btn-orange:active {
+            transform: scale(0.97);
+        }
+
+        .btn-orange-soft {
+            background: rgba(255, 90, 0, 0.09);
+            color: #DF4D00;
+            border: 1px solid rgba(255, 90, 0, 0.22);
+            transition: all 0.18s ease;
+        }
+        .btn-orange-soft:hover {
+            background: #FF5A00;
+            color: #FFFFFF;
+            border-color: #FF5A00;
+        }
+
+        /* Checkerboard background for Transparent PNG preview */
+        .checkerboard-bg {
+            background-color: #ffffff;
+            background-image: 
+                linear-gradient(45deg, #e5e7eb 25%, transparent 25%), 
+                linear-gradient(-45deg, #e5e7eb 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #e5e7eb 75%), 
+                linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 90, 0, 0.05); }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 90, 0, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF5A00; }
+
+        input[type="range"] { accent-color: #FF5A00; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-gray-900 relative selection:bg-orange-100 selection:text-orange-700">
+
+    <!-- Ambient Glass Background Orbs -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="w-[560px] h-[560px] rounded-full bg-orange-400/15 blur-3xl -top-44 -left-32 absolute"></div>
+        <div class="w-[520px] h-[520px] rounded-full bg-amber-300/20 blur-3xl top-1/3 -right-36 absolute"></div>
+        <div class="w-[460px] h-[460px] rounded-full bg-orange-500/12 blur-3xl -bottom-40 left-1/4 absolute"></div>
+    </div>
+
+    <!-- Hidden File Inputs for Each Independent Mode -->
+    <input type="file" id="frameFileInput" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" class="hidden" />
+    <input type="file" id="collageFileInput" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" multiple class="hidden" />
+    <input type="file" id="collageSlotReplaceInput" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" class="hidden" />
+    <input type="file" id="bgRemoveFileInput" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" class="hidden" />
+
+
+    <!-- =====================================================================
+         PAGE 1: CLEAN HOME SCREEN (SMART ANIMATED STUDIO ICONS)
+    ====================================================================== -->
+    <div id="pageHome" class="relative z-10 min-h-screen flex flex-col justify-between animate-page-enter">
+        
+        <header class="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 glass-panel px-4 py-2.5 rounded-2xl">
+                <div class="w-10 h-10 rounded-xl btn-orange flex items-center justify-center text-white">
+                    <i data-lucide="aperture" class="w-5 h-5 animate-spin-slow"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-gray-900 leading-none">
+                        অহিদুল <span class="text-[#FF5A00]">ফটোগ্রাফি</span>
+                    </h1>
+                    <p class="text-[10px] font-semibold text-orange-600/85 tracking-wider mt-1">PRO 4K PHOTO STUDIO</p>
+                </div>
+            </div>
+
+            <!-- Live Smart Digital Clock & Bengali/Hijri Date Widget -->
+            <div class="glass-panel flex items-center gap-3.5 px-4 py-2.5 rounded-2xl">
+                <div class="flex items-center gap-2 pr-3.5 border-r border-orange-200/70">
+                    <span class="w-2 h-2 rounded-full bg-[#FF5A00] animate-pulse"></span>
+                    <span id="liveClockTime" class="font-num font-bold text-base sm:text-lg text-[#FF5A00] tracking-tight">০১:৩২:০০ AM</span>
+                </div>
+                <div class="text-left leading-tight">
+                    <div id="liveDatePrimary" class="text-xs sm:text-sm font-semibold text-gray-800">আজ শনিবার | ২৮ নভেম্বর, ২০২৬</div>
+                    <div id="liveDateSecondary" class="text-[11px] text-gray-500 mt-0.5">১৩ অগ্রহায়ণ, ১৪৩৩ • ১৭ রবিউস সানি, ১৪৪৮</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 flex flex-col items-center justify-center px-5 py-8 max-w-6xl mx-auto w-full text-center">
+            <div class="inline-flex items-center gap-2 glass-panel px-4 py-1.5 rounded-full text-xs font-bold text-[#FF5A00] mb-4 animate-float-slow">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>সব কাজ 4K Ultra HD কোয়ালিটিতে সেভ হবে</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight leading-[1.2] mb-3">
+                আপনার প্রয়োজন অনুযায়ী <span class="text-[#FF5A00]">স্টুডিও বেছে নিন</span>
+            </h2>
+            <p class="text-sm sm:text-base text-gray-600 max-w-xl mb-10">
+                আলাদাভাবে প্রফেশনাল ফটো ফ্রেম, ১–১০ ছবির স্বাধীন কোলাজ অথবা স্মার্ট অটো ব্যাকগ্রাউন্ড রিমুভ ব্যবহার করুন।
+            </p>
+
+            <!-- 3 Clean Studio Mode Cards with Custom Animated Studio Icons -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full text-left">
+                
+                <!-- OPTION 1: ফটো ফ্রেম যুক্ত করুন (Animated Viewfinder Frame Icon) -->
+                <div onclick="startFrameStudioPicker()" class="mode-card rounded-[2rem] p-7 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="studio-icon-stage">
+                                <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Animated Corner Viewfinder Brackets -->
+                                    <g class="anim-bracket">
+                                        <path d="M6 13V8C6 6.89543 6.89543 6 8 6H13" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+                                        <path d="M29 6H34C35.1046 6 36 6.89543 36 8V13" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+                                        <path d="M36 29V34C36 35.1046 35.1046 36 34 36H29" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+                                        <path d="M13 36H8C6.89543 36 6 35.1046 6 34V29" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+                                    </g>
+                                    <!-- Inner Photo Frame & Mountain Sun -->
+                                    <rect x="11" y="11" width="20" height="20" rx="3.5" fill="white" fill-opacity="0.22" stroke="white" stroke-width="1.8"/>
+                                    <circle cx="17" cy="17" r="2.2" fill="#FDE047"/>
+                                    <path d="M12.5 28L18.5 21.5L23 26L26 23L29.5 28H12.5Z" fill="white"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-orange-100 text-[#FF5A00]">১২টি লাক্সারি ফ্রেম</span>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2 group-hover:text-[#FF5A00] transition-colors">
+                            ফটো ফ্রেম যুক্ত করুন
+                        </h3>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                            একক ছবির জন্য এডিটোরিয়াল, ম্যাগাজিন, মিউজিয়াম ও সিনেমাটিক ফ্রেম, প্রো ফিল্টার এবং পজিশন-কন্ট্রোলড ব্লেন্ডেড সিগনেচার।
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col gap-2.5" onclick="event.stopPropagation()">
+                        <button type="button" onclick="startFrameStudioPicker()" class="w-full py-3.5 px-5 rounded-xl btn-orange font-bold text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="image-plus" class="w-4 h-4"></i>
+                            <span>ছবি নিয়ে ফ্রেম দিন</span>
+                        </button>
+                        <button type="button" onclick="loadSampleFrameDemo()" class="w-full py-2 px-4 rounded-xl text-xs font-bold text-gray-500 hover:text-[#FF5A00] transition-colors text-center">
+                            স্যাম্পল ছবি দিয়ে ফ্রেম দেখুন →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- OPTION 2: ফটো কোলাজ করুন (Animated Floating Mosaic Grid Icon) -->
+                <div onclick="startCollageStudioPicker()" class="mode-card rounded-[2rem] p-7 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="studio-icon-stage">
+                                <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Left Hero Tile -->
+                                    <g class="anim-tile-a">
+                                        <rect x="7" y="8" width="13" height="26" rx="3" fill="white"/>
+                                        <circle cx="11.5" cy="14" r="1.8" fill="#FF5A00"/>
+                                        <path d="M8.5 30L13 24L18.5 30H8.5Z" fill="#FF5A00" fill-opacity="0.75"/>
+                                    </g>
+                                    <!-- Top Right Tile -->
+                                    <g class="anim-tile-b">
+                                        <rect x="23" y="8" width="12" height="11.5" rx="3" fill="white" fill-opacity="0.92"/>
+                                        <circle cx="29" cy="13.75" r="2.2" fill="#F59E0B"/>
+                                    </g>
+                                    <!-- Bottom Right Tile -->
+                                    <g class="anim-tile-a">
+                                        <rect x="23" y="22.5" width="12" height="11.5" rx="3" fill="white" fill-opacity="0.82"/>
+                                        <path d="M26 28.5H32M29 25.5V31.5" stroke="#FF5A00" stroke-width="2" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-orange-100 text-[#FF5A00]">১ থেকে ১০টি ছবি</span>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2 group-hover:text-[#FF5A00] transition-colors">
+                            ফটো কোলাজ করুন
+                        </h3>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                            সম্পূর্ণ স্বাধীন প্রো কোলাজ স্টুডিও। ১ থেকে ১০টি ছবি নিয়ে ম্যাগাজিন, মোজাইক, গ্রিড ও প্যানোরামা লেআউট সাজান।
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col gap-2.5" onclick="event.stopPropagation()">
+                        <button type="button" onclick="startCollageStudioPicker()" class="w-full py-3.5 px-5 rounded-xl btn-orange font-bold text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="images" class="w-4 h-4"></i>
+                            <span>১–১০টি ছবি নির্বাচন করুন</span>
+                        </button>
+                        <button type="button" onclick="loadSampleCollageDemo()" class="w-full py-2 px-4 rounded-xl text-xs font-bold text-gray-500 hover:text-[#FF5A00] transition-colors text-center">
+                            স্যাম্পল ৬-ছবির কোলাজ দেখুন →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- OPTION 3: অটো ব্যাকগ্রাউন্ড রিমুভ (Animated AI Laser Cutout Icon) -->
+                <div onclick="startBgRemoverPicker()" class="mode-card rounded-[2rem] p-7 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="studio-icon-stage">
+                                <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Portrait Silhouette Cutout -->
+                                    <circle cx="21" cy="15.5" r="5" fill="white"/>
+                                    <path d="M11.5 33C11.5 27.5 15.5 24 21 24C26.5 24 30.5 27.5 30.5 33" fill="white"/>
+                                    <!-- Glowing AI Laser Scan Beam -->
+                                    <g class="anim-laser">
+                                        <line x1="7" y1="21" x2="35" y2="21" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
+                                        <rect x="8" y="19" width="26" height="4" fill="#FDE047" fill-opacity="0.35"/>
+                                    </g>
+                                    <!-- Twinkling AI Sparkles -->
+                                    <path class="anim-star" d="M32 8L33 10.5L35.5 11.5L33 12.5L32 15L31 12.5L28.5 11.5L31 10.5L32 8Z" fill="#FEF08A"/>
+                                    <circle class="anim-star" cx="10" cy="12" r="1.5" fill="#FEF08A"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">স্মার্ট অটো AI</span>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2 group-hover:text-[#FF5A00] transition-colors">
+                            অটো ব্যাকগ্রাউন্ড রিমুভ
+                        </h3>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                            ছবি আপলোড করলেই স্বয়ংক্রিয়ভাবে ব্যাকগ্রাউন্ড রিমুভ হবে। ট্রান্সপারেন্ট PNG অথবা প্রো স্টুডিও ব্যাকগ্রাউন্ডে সেভ করুন।
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col gap-2.5" onclick="event.stopPropagation()">
+                        <button type="button" onclick="startBgRemoverPicker()" class="w-full py-3.5 px-5 rounded-xl btn-orange font-bold text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="wand-2" class="w-4 h-4"></i>
+                            <span>ছবি দিয়ে রিমুভ করুন</span>
+                        </button>
+                        <button type="button" onclick="loadSampleBgRemoveDemo()" class="w-full py-2 px-4 rounded-xl text-xs font-bold text-gray-500 hover:text-[#FF5A00] transition-colors text-center">
+                            স্যাম্পল ছবি দিয়ে পরীক্ষা করুন →
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="w-full text-center py-5 text-xs text-gray-500">
+            © ২০২৬ অহিদুল ফটোগ্রাফি • 4K প্রো ফ্রেম, কোলাজ ও ব্যাকগ্রাউন্ড স্টুডিও
+        </footer>
+    </div>
+
+
+    <!-- =====================================================================
+         PAGE 2A: PHOTO FRAME GALLERY (12 PRO LUXURY FRAMES)
+    ====================================================================== -->
+    <div id="pageFrameGallery" class="hidden relative z-10 min-h-screen flex-col animate-page-enter">
+        
+        <header class="sticky top-0 z-30 glass-header">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <button type="button" onclick="navigateTo('pageHome')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl btn-orange-soft text-xs sm:text-sm font-bold">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span>হোমস্ক্রিন</span>
+                </button>
+
+                <div class="text-center">
+                    <h2 class="text-base sm:text-xl font-bold text-gray-900">প্রফেশনাল ফটো ফ্রেম গ্যালারি</h2>
+                    <p class="text-[11px] text-gray-500 hidden sm:block">পছন্দের ফ্রেমে ক্লিক করে কাস্টমাইজ ও 4K HD সেভ করুন</p>
+                </div>
+
+                <button type="button" onclick="navigateTo('pageFrameEditor')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-orange text-xs sm:text-sm font-bold">
+                    <span>এডিটরে যান</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="border-t border-orange-200/40 bg-white/60 backdrop-blur-md">
+                <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 flex items-center gap-2 overflow-x-auto">
+                    <span class="text-xs font-bold text-gray-700 shrink-0 mr-1">ফ্রেম সাইজ:</span>
+                    <div id="frameGalleryRatioBar" class="flex items-center gap-1.5"></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 py-7">
+            <div id="framesGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </main>
+    </div>
+
+
+    <!-- =====================================================================
+         PAGE 2B: DEDICATED PHOTO FRAME EDITOR
+    ====================================================================== -->
+    <div id="pageFrameEditor" class="hidden relative z-10 min-h-screen flex-col animate-page-enter">
+        
+        <header class="sticky top-0 z-30 glass-header">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="navigateTo('pageFrameGallery')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-orange-soft text-xs sm:text-sm font-bold">
+                        <i data-lucide="grid" class="w-4 h-4"></i>
+                        <span>সব ফ্রেম</span>
+                    </button>
+                    <button type="button" onclick="startFrameStudioPicker()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-orange-soft text-xs sm:text-sm font-bold">
+                        <i data-lucide="image-plus" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">নতুন ছবি</span>
+                    </button>
+                </div>
+
+                <div class="hidden md:flex items-center gap-2 glass-panel px-3.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-[#FF5A00]"></span>
+                    <span id="frameResolutionTag" class="text-xs font-num font-bold text-gray-800">4K HD READY</span>
+                </div>
+
+                <button type="button" onclick="downloadFrame4K()" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl btn-orange text-xs sm:text-sm font-bold">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>4K HD সেভ করুন</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 py-6 flex flex-col lg:flex-row items-start gap-7">
+            
+            <!-- Left: Clean Preview Stage -->
+            <div class="w-full lg:flex-1 flex flex-col items-center">
+                <div class="w-full glass-panel rounded-3xl p-4 sm:p-6 flex items-center justify-center min-h-[340px] sm:min-h-[540px]">
+                    <canvas id="framePreviewCanvas" class="max-w-full max-h-[65vh] w-auto h-auto rounded-xl shadow-2xl"></canvas>
+                </div>
+
+                <div class="w-full mt-3 glass-panel rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="fitFramePhoto()" class="px-3.5 py-1.5 rounded-xl btn-orange text-xs font-bold flex items-center gap-1.5">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                            <span>ছবি ফিট করুন</span>
+                        </button>
+                        <button type="button" onclick="rotateFramePhoto()" class="px-2.5 py-1.5 rounded-xl btn-orange-soft text-xs font-bold flex items-center gap-1">
+                            <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                            <span>ঘোরান</span>
+                        </button>
+                        <button type="button" onclick="flipFramePhoto()" class="px-2.5 py-1.5 rounded-xl btn-orange-soft text-xs font-bold flex items-center gap-1">
+                            <i data-lucide="flip-horizontal" class="w-3.5 h-3.5"></i>
+                            <span>ফ্লিপ</span>
+                        </button>
+                    </div>
+                    <span id="frameActiveRatioBadge" class="text-xs font-bold text-[#FF5A00]">ল্যান্ডস্কেপ ১৬:৯</span>
+                </div>
+            </div>
+
+            <!-- Right: Clean 3-Tab Frame Controls -->
+            <div class="w-full lg:w-[410px] flex flex-col gap-4">
+                
+                <!-- Horizontal Frame Selector -->
+                <div class="glass-panel rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-gray-800">প্রফেশনাল ফ্রেম</span>
+                        <span id="frameCountLabel" class="text-xs font-bold text-[#FF5A00]">১/১২</span>
+                    </div>
+                    <div id="frameQuickPills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+                </div>
+
+                <!-- 3 Clean Tabs -->
+                <div class="grid grid-cols-3 gap-1.5 glass-panel p-1.5 rounded-2xl">
+                    <button type="button" onclick="switchFrameTab('layout')" id="fTabBtn-layout" class="py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 btn-orange">
+                        <i data-lucide="move" class="w-3.5 h-3.5"></i>
+                        <span>সাইজ ও পজিশন</span>
+                    </button>
+                    <button type="button" onclick="switchFrameTab('filter')" id="fTabBtn-filter" class="py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 btn-orange-soft">
+                        <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                        <span>ফিল্টার</span>
+                    </button>
+                    <button type="button" onclick="switchFrameTab('text')" id="fTabBtn-text" class="py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 btn-orange-soft">
+                        <i data-lucide="type" class="w-3.5 h-3.5"></i>
+                        <span>তথ্য ও ওয়াটারমার্ক</span>
+                    </button>
+                </div>
+
+                <!-- Tab 1: Size & Pan -->
+                <div id="fTabPanel-layout" class="glass-panel rounded-2xl p-4 flex flex-col gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-gray-800">সোশ্যাল সাইজ</span>
+                            <button type="button" onclick="autoMatchFrameRatio()" class="text-[11px] font-bold text-[#FF5A00] hover:underline">ছবি অনুযায়ী</button>
+                        </div>
+                        <div id="frameEditorRatioBar" class="grid grid-cols-3 gap-1.5"></div>
+                    </div>
+
+                    <div class="pt-3 border-t border-orange-200/50">
+                        <span class="text-xs font-bold text-gray-800 block mb-2.5">ছবি সরান</span>
+                        <div class="flex justify-center">
+                            <div class="grid grid-cols-3 gap-1.5 w-36">
+                                <div></div>
+                                <button type="button" onclick="panFramePhoto(0, -0.05)" class="h-10 rounded-xl btn-orange flex items-center justify-center"><i data-lucide="chevron-up" class="w-4 h-4"></i></button>
+                                <div></div>
+                                <button type="button" onclick="panFramePhoto(-0.05, 0)" class="h-10 rounded-xl btn-orange flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                                <button type="button" onclick="fitFramePhoto()" class="h-10 rounded-xl btn-orange-soft text-[11px] font-bold">ফিট</button>
+                                <button type="button" onclick="panFramePhoto(0.05, 0)" class="h-10 rounded-xl btn-orange flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                                <div></div>
+                                <button type="button" onclick="panFramePhoto(0, 0.05)" class="h-10 rounded-xl btn-orange flex items-center justify-center"><i data-lucide="chevron-down" class="w-4 h-4"></i></button>
+                                <div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: 12 One-Click Filters -->
+                <div id="fTabPanel-filter" class="hidden glass-panel rounded-2xl p-4 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-gray-800">এক-ক্লিক প্রো ফিল্টার (১২টি)</span>
+                        <button type="button" onclick="setFrameFilter('none')" class="text-[11px] font-bold text-[#FF5A00] hover:underline">রিসেট</button>
+                    </div>
+                    <div id="frameFilterGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                </div>
+
+                <!-- Tab 3: Text & Watermark Position Control -->
+                <div id="fTabPanel-text" class="hidden glass-panel rounded-2xl p-4 flex flex-col gap-3">
+                    <div class="p-2.5 rounded-xl bg-white/75 border border-orange-200/70">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-gray-800">ফ্রেম লেখার সাইজ</span>
+                            <span id="frameTextScaleLabel" class="font-num text-xs font-bold text-[#FF5A00]">100%</span>
+                        </div>
+                        <input type="range" id="frameTextScaleRange" min="0.7" max="1.5" step="0.05" value="1" oninput="updateFrameTextScale(this.value)" class="w-full h-1.5 bg-orange-200/80 rounded-lg cursor-pointer" />
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] font-semibold text-gray-600 block mb-1">স্টুডিও / ওয়াটারমার্ক নাম</label>
+                        <input type="text" id="fInputBrand" value="অহিদুল ফটোগ্রাফি" oninput="scheduleFrameRender()" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-orange-200/70 focus:border-[#FF5A00] focus:outline-none text-sm font-semibold" />
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-[11px] font-semibold text-gray-600">শিরোনাম / ক্যাপশন</label>
+                            <div class="flex gap-1">
+                                <button type="button" onclick="setFrameHeadline('শুভ সকাল')" class="text-[10px] px-2 py-0.5 rounded btn-orange font-bold">শুভ সকাল</button>
+                                <button type="button" onclick="setFrameHeadline('স্মৃতির ফ্রেম')" class="text-[10px] px-2 py-0.5 rounded btn-orange-soft font-bold">স্মৃতির ফ্রেম</button>
+                            </div>
+                        </div>
+                        <input type="text" id="fInputHeadline" value="শুভ সকাল" oninput="scheduleFrameRender()" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-orange-200/70 focus:border-[#FF5A00] focus:outline-none text-sm font-semibold" />
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] font-semibold text-gray-600 block mb-1">উপ-শিরোনাম</label>
+                        <input type="text" id="fInputSubtitle" value="আপনার দিনটি আনন্দময় ও সাফল্যমণ্ডিত হোক" oninput="scheduleFrameRender()" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-orange-200/70 focus:border-[#FF5A00] focus:outline-none text-xs sm:text-sm" />
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2 pt-2 border-t border-orange-200/50">
+                        <input type="text" id="fInputDate1" value="আজ শনিবার | ২৮ নভেম্বর, ২০২৬" oninput="scheduleFrameRender()" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-orange-200/70 focus:border-[#FF5A00] focus:outline-none text-xs font-medium" />
+                        <input type="text" id="fInputDate2" value="১৩ অগ্রহায়ণ, ১৪৩৩ • ১৭ রবিউস সানি, ১৪৪৮" oninput="scheduleFrameRender()" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-orange-200/70 focus:border-[#FF5A00] focus:outline-none text-xs" />
+                    </div>
+
+                    <!-- Blended Watermark Position & Opacity Control -->
+                    <div class="p-3 rounded-xl bg-white/80 border border-orange-200/70 flex flex-col gap-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-gray-800">ছবির ওয়াটারমার্ক স্থান ও ব্লেন্ড</span>
+                            <button type="button" id="fSigToggleBtn" onclick="toggleFrameSig()" class="px-2.5 py-1 rounded-lg btn-orange text-[11px] font-bold">চালু আছে</button>
+                        </div>
+
+                        <!-- 7 Position Buttons: মাঝে / ডানে / বামে / উপরে / নিচে -->
+                        <div id="frameWatermarkPosGrid" class="grid grid-cols-3 gap-1.5"></div>
+
+                        <div class="flex items-center gap-2 pt-1">
+                            <span class="text-[11px] font-semibold text-gray-600 shrink-0">ব্লেন্ড:</span>
+                            <input type="range" id="fSigOpacity" min="12" max="80" value="42" oninput="scheduleFrameRender()" class="w-full h-1.5 bg-orange-200/80 rounded-lg cursor-pointer" />
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="downloadFrame4K()" class="w-full py-3.5 px-6 rounded-2xl btn-orange font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                    <span>4K HD ফ্রেম সেভ করুন</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- =====================================================================
+         PAGE 3: INDEPENDENT PRO COLLAGE STUDIO (1 TO 10 PHOTOS)
+    ====================================================================== -->
+    <div id="pageCollageStudio" class="hidden relative z-10 min-h-screen flex-col animate-page-enter">
+        
+        <header class="sticky top-0 z-30 glass-header">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="navigateTo('pageHome')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-orange-soft text-xs sm:text-sm font-bold">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span>হোমস্ক্রিন</span>
+                    </button>
+                    <button type="button" onclick="addMoreCollagePhotos()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-orange-soft text-xs sm:text-sm font-bold">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>ছবি যোগ করুন (<span id="collageCountHeader">০</span>/১০)</span>
+                    </button>
+                </div>
+
+                <div class="hidden md:flex items-center gap-2 glass-panel px-3.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-[#FF5A00]"></span>
+                    <span id="collageResolutionTag" class="text-xs font-num font-bold text-gray-800">4K COLLAGE STUDIO</span>
+                </div>
+
+                <button type="button" onclick="downloadCollage4K()" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl btn-orange text-xs sm:text-sm font-bold">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>4K কোলাজ সেভ</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 py-6 flex flex-col lg:flex-row items-start gap-7">
+            
+            <!-- Left: Collage Canvas Stage -->
+            <div class="w-full lg:flex-1 flex flex-col items-center">
+                <div class="w-full glass-panel rounded-3xl p-4 sm:p-6 flex items-center justify-center min-h-[340px] sm:min-h-[540px]">
+                    <canvas id="collagePreviewCanvas" class="max-w-full max-h-[65vh] w-auto h-auto rounded-xl shadow-2xl"></canvas>
+                </div>
+
+                <!-- Selected Slot Quick Actions -->
+                <div class="w-full mt-3 glass-panel rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-700 bg-orange-100/80 px-2.5 py-1 rounded-lg">
+                            নির্বাচিত: ছবি <span id="activeCollageSlotBadge">১</span>
+                        </span>
+                        <button type="button" onclick="rotateCollageSlot()" class="px-2.5 py-1.5 rounded-xl btn-orange-soft text-xs font-bold flex items-center gap-1">
+                            <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                            <span>ঘোরান</span>
+                        </button>
+                        <button type="button" onclick="flipCollageSlot()" class="px-2.5 py-1.5 rounded-xl btn-orange-soft text-xs font-bold flex items-center gap-1">
+                            <i data-lucide="flip-horizontal" class="w-3.5 h-3.5"></i>
+                            <span>ফ্লিপ</span>
+                        </button>
+                        <button type="button" onclick="replaceCollageSlot()" class="px-2.5 py-1.5 rounded-xl btn-orange-soft text-xs font-bold flex items-center gap-1">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            <span>বদলান</span>
+                        </button>
+                        <button type="button" onclick="removeCollageSlot()" class="px-2.5 py-1.5 rounded-xl bg-red-50 text-red-600 border border-red-200 hover:bg-red-600 hover:text-white text-xs font-bold flex items-center gap-1 transition-all">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span>মুছুন</span>
+                        </button>
+                    </div>
+                    <span id="collageRatioBadge" class="text-xs font-bold text-[#FF5A00]">স্কয়ার ১:১</span>
+                </div>
+            </div>
+
+            <!-- Right: Clean 3-Tab Collage Controls -->
+            <div class="w-full lg:w-[410px] flex flex-col gap-4">
+                
+                <!-- 3 Clean Tabs -->
+                <div class="grid grid-cols-3 gap-1.5 glass-panel p-1.5 rounded-2xl">
+                    <button type="button" onclick="switchCollageTab('grid')" id="cTabBtn-grid" class="py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 btn-orange">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                        <span>লেআউট ও ছবি</span>
+                    </button>
+                    <button type="button" onclick="switchCollageTab('style')" id="cTabBtn-style" class="py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 btn-orange-soft">
+                        <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+                        <span>বর্ডার ও রঙ</span>
+                    </button>
+                    <button type="button" onclick="switchCollageTab('filter')" id="cTabBtn-filter" class="py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 btn-orange-soft">
+                        <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                        <span>ফিল্টার ও ওয়াটারমার্ক</span>
+                    </button>
+                </div>
+
+                <!-- Tab 1: Pro Collage Layouts (1 to 10 Photos) & Slot Manager -->
+                <div id="cTabPanel-grid" class="glass-panel rounded-2xl p-4 flex flex-col gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-gray-800">প্রো কোলাজ স্টাইল (১–১০ ছবি)</span>
+                            <span class="text-[11px] font-bold text-[#FF5A00]" id="collagePhotoCountTag">৬টি ছবি</span>
+                        </div>
+                        <div id="collageStyleButtons" class="grid grid-cols-2 gap-1.5"></div>
+                    </div>
+
+                    <!-- Photo Slot Pills (1 to 10) -->
+                    <div class="pt-3 border-t border-orange-200/50">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-gray-800">ছবি সিলেক্ট ও সাজান</span>
+                            <button type="button" onclick="shuffleCollagePhotos()" class="text-[11px] font-bold text-[#FF5A00] hover:underline flex items-center gap-1">
+                                <i data-lucide="shuffle" class="w-3 h-3"></i> অদলবদল করুন
+                            </button>
+                        </div>
+                        <div id="collageSlotsGrid" class="grid grid-cols-5 gap-1.5"></div>
+                    </div>
+
+                    <!-- Pan Pad for Active Collage Slot -->
+                    <div class="pt-3 border-t border-orange-200/50">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-gray-800">ছবির পজিশন ঠিক করুন</span>
+                            <button type="button" onclick="resetCollageSlotPan()" class="text-[11px] font-bold text-[#FF5A00] hover:underline">সেন্টার</button>
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="grid grid-cols-3 gap-1.5 w-36">
+                                <div></div>
+                                <button type="button" onclick="panCollageSlot(0, -0.06)" class="h-9 rounded-xl btn-orange flex items-center justify-center"><i data-lucide="chevron-up" class="w-4 h-4"></i></button>
+                                <div></div>
+                                <button type="button" onclick="panCollageSlot(-0.06, 0)" class="h-9 rounded-xl btn-orange flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                                <button type="button" onclick="resetCollageSlotPan()" class="h-9 rounded-xl btn-orange-soft text-[11px] font-bold">ফিট</button>
+                                <button type="button" onclick="panCollageSlot(0.06, 0)" class="h-9 rounded-xl btn-orange flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                                <div></div>
+                                <button type="button" onclick="panCollageSlot(0, 0.06)" class="h-9 rounded-xl btn-orange flex items-center justify-center"><i data-lucide="chevron-down" class="w-4 h-4"></i></button>
+                                <div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Canvas Ratio, Gap, Radius & Background -->
+                <div id="cTabPanel-style" class="hidden glass-panel rounded-2xl p-4 flex flex-col gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-gray-800 block mb-2">কোলাজ ক্যানভাস সাইজ</span>
+                        <div id="collageRatioButtons" class="grid grid-cols-3 gap-1.5"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-orange-200/50">
+                        <div class="p-2.5 rounded-xl bg-white/75 border border-orange-200/60">
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-gray-700">গ্যাপ স্পেসিং</span>
+                                <span id="cGapLabel" class="font-num font-bold text-[#FF5A00]">14px</span>
+                            </div>
+                            <input type="range" id="cGapRange" min="0" max="42" value="14" oninput="updateCollageMetrics()" class="w-full h-1.5 bg-orange-200/80 rounded-lg cursor-pointer" />
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white/75 border border-orange-200/60">
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-gray-700">কর্নার রাউন্ড</span>
+                                <span id="cRadiusLabel" class="font-num font-bold text-[#FF5A00]">18px</span>
+                            </div>
+                            <input type="range" id="cRadiusRange" min="0" max="48" value="18" oninput="updateCollageMetrics()" class="w-full h-1.5 bg-orange-200/80 rounded-lg cursor-pointer" />
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-orange-200/50">
+                        <span class="text-xs font-bold text-gray-800 block mb-2">কোলাজ ব্যাকগ্রাউন্ড</span>
+                        <div id="collageBgSwatches" class="grid grid-cols-4 gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Pro Filter & Watermark Placement -->
+                <div id="cTabPanel-filter" class="hidden glass-panel rounded-2xl p-4 flex flex-col gap-3.5">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-gray-800">কোলাজ কালার ফিল্টার</span>
+                            <button type="button" onclick="setCollageFilter('none')" class="text-[11px] font-bold text-[#FF5A00] hover:underline">রিসেট</button>
+                        </div>
+                        <div id="collageFilterGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                    </div>
+
+                    <div class="pt-3 border-t border-orange-200/50 flex flex-col gap-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-gray-800">ব্লেন্ডেড ওয়াটারমার্ক ও স্থান</span>
+                            <button type="button" id="cSigToggleBtn" onclick="toggleCollageSig()" class="px-2.5 py-1 rounded-lg btn-orange text-[11px] font-bold">চালু আছে</button>
+                        </div>
+                        <input type="text" id="cInputBrand" value="অহিদুল ফটোগ্রাফি" oninput="scheduleCollageRender()" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-orange-200/70 focus:border-[#FF5A00] focus:outline-none text-sm font-semibold" />
+                        
+                        <!-- 7 Position Buttons for Collage Watermark -->
+                        <div id="collageWatermarkPosGrid" class="grid grid-cols-3 gap-1.5"></div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="downloadCollage4K()" class="w-full py-3.5 px-6 rounded-2xl btn-orange font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                    <span>4K HD কোলাজ সেভ করুন</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- =====================================================================
+         PAGE 4: SMART AUTO BACKGROUND REMOVER STUDIO
+    ====================================================================== -->
+    <div id="pageBgRemover" class="hidden relative z-10 min-h-screen flex-col animate-page-enter">
+        
+        <header class="sticky top-0 z-30 glass-header">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="navigateTo('pageHome')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-orange-soft text-xs sm:text-sm font-bold">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span>হোমস্ক্রিন</span>
+                    </button>
+                    <button type="button" onclick="startBgRemoverPicker()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-orange-soft text-xs sm:text-sm font-bold">
+                        <i data-lucide="image-plus" class="w-4 h-4"></i>
+                        <span>নতুন ছবি নিন</span>
+                    </button>
+                </div>
+
+                <div class="hidden md:flex items-center gap-2 glass-panel px-3.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span id="bgRemoveStatusTag" class="text-xs font-bold text-gray-800">স্মার্ট ব্যাকগ্রাউন্ড রিমুভ সম্পন্ন</span>
+                </div>
+
+                <button type="button" onclick="downloadBgRemoved4K()" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl btn-orange text-xs sm:text-sm font-bold">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>PNG সেভ করুন</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 py-6 flex flex-col lg:flex-row items-start gap-7">
+            
+            <!-- Left: Cutout Preview Stage -->
+            <div class="w-full lg:flex-1 flex flex-col items-center">
+                <div class="w-full glass-panel rounded-3xl p-4 sm:p-6 flex items-center justify-center min-h-[360px] sm:min-h-[540px] relative overflow-hidden">
+                    
+                    <!-- Auto Processing Overlay -->
+                    <div id="bgProcessingOverlay" class="hidden absolute inset-0 z-20 bg-white/85 backdrop-blur-md flex-col items-center justify-center gap-3">
+                        <div class="w-14 h-14 rounded-2xl btn-orange flex items-center justify-center text-white animate-bounce">
+                            <i data-lucide="sparkles" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-base font-bold text-gray-900">স্মার্টভাবে ব্যাকগ্রাউন্ড রিমুভ হচ্ছে...</p>
+                        <p class="text-xs text-gray-500">সাবজেক্ট ও এজ ডিটেকশন চলছে</p>
+                    </div>
+
+                    <div id="bgCanvasHolder" class="checkerboard-bg rounded-2xl shadow-2xl overflow-hidden flex items-center justify-center max-w-full max-h-[65vh]">
+                        <canvas id="bgRemoveCanvas" class="max-w-full max-h-[65vh] w-auto h-auto block"></canvas>
+                    </div>
+                </div>
+
+                <div class="w-full mt-3 glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between text-xs">
+                    <span class="font-bold text-gray-700 flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                        <span>অটো এজ-স্মুথ কাটআউট প্রস্তুত</span>
+                    </span>
+                    <button type="button" onmousedown="showOriginalBgHold(true)" onmouseup="showOriginalBgHold(false)" onmouseleave="showOriginalBgHold(false)" ontouchstart="showOriginalBgHold(true)" ontouchend="showOriginalBgHold(false)"
+                        class="px-3 py-1 rounded-lg btn-orange-soft font-bold select-none">
+                        চেপে ধরে অরিজিনাল দেখুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Clean Smart Cutout & Backdrop Controls -->
+            <div class="w-full lg:w-[400px] flex flex-col gap-4">
+                
+                <div class="glass-panel rounded-2xl p-4 flex flex-col gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-gray-800 block mb-2">ব্যাকগ্রাউন্ড নির্বাচন করুন</span>
+                        <div id="bgBackdropOptions" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+
+                    <div class="pt-3 border-t border-orange-200/50 flex flex-col gap-3">
+                        <div class="p-2.5 rounded-xl bg-white/75 border border-orange-200/60">
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-gray-800">রিমুভ সেন্সিটিভিটি</span>
+                                <span id="bgTolLabel" class="font-num font-bold text-[#FF5A00]">34</span>
+                            </div>
+                            <input type="range" id="bgToleranceRange" min="12" max="75" value="34" oninput="reprocessBgRemoval()" class="w-full h-1.5 bg-orange-200/80 rounded-lg cursor-pointer" />
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-white/75 border border-orange-200/60">
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-gray-800">এজ স্মুথনেস (Feather)</span>
+                                <span id="bgFeatherLabel" class="font-num font-bold text-[#FF5A00]">2px</span>
+                            </div>
+                            <input type="range" id="bgFeatherRange" min="0" max="6" step="1" value="2" oninput="reprocessBgRemoval()" class="w-full h-1.5 bg-orange-200/80 rounded-lg cursor-pointer" />
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-orange-200/50">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-gray-800">সাবজেক্ট ফিল্টার</span>
+                            <button type="button" onclick="setBgSubjectFilter('none')" class="text-[11px] font-bold text-[#FF5A00] hover:underline">রিসেট</button>
+                        </div>
+                        <div id="bgSubjectFilterGrid" class="grid grid-cols-2 gap-1.5"></div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="downloadBgRemoved4K()" class="w-full py-3.5 px-6 rounded-2xl btn-orange font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                    <span>হাই-কোয়ালিটি PNG সেভ করুন</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="px-5 py-3 rounded-full bg-gray-900/95 backdrop-blur-md text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#FF5A00]"></span>
+            <span id="toastText">সম্পন্ন হয়েছে</span>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const HD_4K_EDGE = 3840;
+
+        // Prevent unintended page pinch/double-tap zoom
+        document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+        document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
+        document.addEventListener('gestureend', e => e.preventDefault(), { passive: false });
+        let _lastTouchEnd = 0;
+        document.addEventListener('touchend', e => {
+            const now = Date.now();
+            if (now - _lastTouchEnd <= 300) e.preventDefault();
+            _lastTouchEnd = now;
+        }, { passive: false });
+
+        // =========================================================================
+        // 1. LIVE CLOCK & BENGALI / HIJRI DATE ENGINE
+        // =========================================================================
+        const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        const toBnNum = (str) => String(str).replace(/\d/g, d => BN_DIGITS[d]);
+        const BN_DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+        const BN_GREG_MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+
+        function getBengaliDateStr(date) {
+            const d = date.getDate();
+            const m = date.getMonth() + 1;
+            const y = date.getFullYear();
+            let bnYear = (m < 4 || (m === 4 && d < 14)) ? y - 594 : y - 593;
+            const monthStarts = [
+                { m: 4, d: 14, name: 'বৈশাখ' }, { m: 5, d: 15, name: 'জ্যৈষ্ঠ' },
+                { m: 6, d: 15, name: 'আষাঢ়' }, { m: 7, d: 16, name: 'শ্রাবণ' },
+                { m: 8, d: 16, name: 'ভাদ্র' }, { m: 9, d: 16, name: 'আশ্বিন' },
+                { m: 10, d: 17, name: 'কার্তিক' }, { m: 11, d: 16, name: 'অগ্রহায়ণ' },
+                { m: 12, d: 16, name: 'পৌষ' }, { m: 1, d: 15, name: 'মাঘ' },
+                { m: 2, d: 14, name: 'ফাল্গুন' }, { m: 3, d: 15, name: 'চৈত্র' }
+            ];
+            let current = monthStarts[11];
+            for (let i = 0; i < monthStarts.length; i++) {
+                const curr = monthStarts[i];
+                const next = monthStarts[(i + 1) % 12];
+                const currVal = curr.m * 100 + curr.d;
+                const nextVal = next.m * 100 + next.d;
+                const targetVal = m * 100 + d;
+                if (currVal < nextVal) {
+                    if (targetVal >= currVal && targetVal < nextVal) { current = curr; break; }
+                } else {
+                    if (targetVal >= currVal || targetVal < nextVal) { current = curr; break; }
+                }
+            }
+            const startDate = new Date(y - (m < current.m ? 1 : 0), current.m - 1, current.d);
+            const diffDays = Math.floor((new Date(y, m - 1, d) - startDate) / (1000 * 60 * 60 * 24)) + 1;
+            return `${toBnNum(Math.max(1, diffDays))} ${current.name}, ${toBnNum(bnYear)}`;
+        }
+
+        function getHijriDateStr(date) {
+            try {
+                const hijriMonthsBn = [
+                    'মহররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি',
+                    'জমাদিউল আউয়াল', 'জমাদিউস সানি', 'রজব', 'শাবান',
+                    'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'
+                ];
+                const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+                    day: 'numeric', month: 'numeric', year: 'numeric'
+                }).formatToParts(date);
+                const day = parseInt(parts.find(p => p.type === 'day')?.value || '17', 10);
+                const month = parseInt(parts.find(p => p.type === 'month')?.value || '4', 10);
+                const year = parseInt(parts.find(p => p.type === 'year')?.value || '1448', 10);
+                return `${toBnNum(day)} ${hijriMonthsBn[(month - 1 + 12) % 12]}, ${toBnNum(year)}`;
+            } catch (e) {
+                return '১৭ রবিউস সানি, ১৪৪৮';
+            }
+        }
+
+        function formatReferenceDates(date) {
+            const dayName = BN_DAYS[date.getDay()];
+            const d = toBnNum(date.getDate());
+            const mName = BN_GREG_MONTHS[date.getMonth()];
+            const y = toBnNum(date.getFullYear());
+            return {
+                line1: `আজ ${dayName} | ${d} ${mName}, ${y}`,
+                line2: `${getBengaliDateStr(date)} • ${getHijriDateStr(date)}`
+            };
+        }
+
+        function startLiveClock() {
+            const updateClock = () => {
+                const now = new Date();
+                let hrs = now.getHours();
+                const ampm = hrs >= 12 ? 'PM' : 'AM';
+                hrs = hrs % 12 || 12;
+                const mins = String(now.getMinutes()).padStart(2, '0');
+                const secs = String(now.getSeconds()).padStart(2, '0');
+                document.getElementById('liveClockTime').textContent = `${toBnNum(String(hrs).padStart(2, '0'))}:${toBnNum(mins)}:${toBnNum(secs)} ${ampm}`;
+                const { line1, line2 } = formatReferenceDates(now);
+                document.getElementById('liveDatePrimary').textContent = line1;
+                document.getElementById('liveDateSecondary').textContent = line2;
+            };
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        // =========================================================================
+        // 2. SHARED CONSTANTS: RATIOS, 12 PRO FILTERS & WATERMARK POSITIONS
+        // =========================================================================
+        const SOCIAL_RATIOS = [
+            { id: '16:9', label: 'ল্যান্ডস্কেপ ১৬:৯', w: 16, h: 9 },
+            { id: '4:5', label: 'FB/Insta ৪:৫', w: 4, h: 5 },
+            { id: '1:1', label: 'স্কয়ার ১:১', w: 1, h: 1 },
+            { id: '9:16', label: 'স্টোরি/রিল ৯:১৬', w: 9, h: 16 },
+            { id: '3:2', label: 'DSLR ৩:২', w: 3, h: 2 },
+            { id: 'orig', label: 'অরিজিনাল', w: null, h: null }
+        ];
+
+        const WATERMARK_POSITIONS = [
+            { id: 'top-left', label: 'উপরে বামে' },
+            { id: 'top-center', label: 'উপরে মাঝে' },
+            { id: 'top-right', label: 'উপরে ডানে' },
+            { id: 'center', label: 'মাঝখানে' },
+            { id: 'bottom-left', label: 'নিচে বামে' },
+            { id: 'bottom-center', label: 'নিচে মাঝে' },
+            { id: 'bottom-right', label: 'নিচে ডানে' }
+        ];
+
+        const PRO_FILTERS = [
+            { id: 'none', label: 'ন্যাচারাল', swatch: 'from-slate-300 to-slate-500', filter: 'none', tint: null },
+            { id: 'vivid', label: 'ভিভিড HD', swatch: 'from-orange-400 to-rose-500', filter: 'contrast(1.14) saturate(1.28)', tint: null },
+            { id: 'golden', label: 'গোল্ডেন আওয়ার', swatch: 'from-amber-300 to-orange-500', filter: 'sepia(0.20) saturate(1.24) contrast(1.06) brightness(1.03)', tint: 'rgba(251, 191, 36, 0.08)' },
+            { id: 'cinematic', label: 'সিনেমাটিক', swatch: 'from-teal-500 to-slate-800', filter: 'contrast(1.18) saturate(1.08) hue-rotate(-6deg)', tint: 'rgba(13, 148, 136, 0.07)' },
+            { id: 'portrait', label: 'পোর্ট্রেট সফট', swatch: 'from-rose-200 to-amber-200', filter: 'brightness(1.05) contrast(1.04) saturate(1.10)', tint: 'rgba(255, 228, 230, 0.06)' },
+            { id: 'vintage', label: 'ভিন্টেজ ফিল্ম', swatch: 'from-amber-600 to-stone-700', filter: 'sepia(0.32) contrast(1.08) brightness(0.98) saturate(0.88)', tint: 'rgba(180, 83, 9, 0.08)' },
+            { id: 'moody', label: 'ডার্ক মুডি', swatch: 'from-zinc-700 to-neutral-900', filter: 'contrast(1.22) brightness(0.92) saturate(0.86)', tint: 'rgba(15, 23, 42, 0.11)' },
+            { id: 'bw', label: 'সাদা-কালো প্রো', swatch: 'from-gray-200 to-gray-900', filter: 'grayscale(1) contrast(1.25) brightness(1.02)', tint: null },
+            { id: 'pastel', label: 'সফট প্যাস্টেল', swatch: 'from-pink-200 to-sky-200', filter: 'brightness(1.07) contrast(0.95) saturate(1.12)', tint: 'rgba(244, 114, 182, 0.05)' },
+            { id: 'emerald', label: 'এমারেল্ড নেচার', swatch: 'from-emerald-400 to-teal-700', filter: 'saturate(1.24) contrast(1.10) hue-rotate(8deg)', tint: 'rgba(16, 185, 129, 0.07)' },
+            { id: 'night', label: 'নাইট গ্লো', swatch: 'from-indigo-500 to-blue-900', filter: 'contrast(1.18) brightness(0.95) saturate(1.20) hue-rotate(-10deg)', tint: 'rgba(59, 130, 246, 0.08)' },
+            { id: 'clarity', label: 'হাই-ক্ল্যারিটি', swatch: 'from-orange-500 to-zinc-800', filter: 'contrast(1.26) saturate(1.14) brightness(1.01)', tint: null }
+        ];
+
+        function navigateTo(pageId) {
+            ['pageHome', 'pageFrameGallery', 'pageFrameEditor', 'pageCollageStudio', 'pageBgRemover'].forEach(id => {
+                const el = document.getElementById(id);
+                if (id === pageId) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (pageId === 'pageFrameGallery' && frameState.img) {
+                renderFrameRatioBars();
+                buildFrameGalleryGrid();
+            } else if (pageId === 'pageFrameEditor' && frameState.img) {
+                renderFrameRatioBars();
+                renderFrameFilterGrid();
+                renderFrameQuickPills();
+                renderFrameWatermarkPositions();
+                renderFrameCanvas();
+            } else if (pageId === 'pageCollageStudio' && collageState.items.length) {
+                renderCollageUI();
+                renderCollageCanvas();
+            } else if (pageId === 'pageBgRemover' && bgState.img) {
+                renderBgStudioUI();
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(window._toastTimeout);
+            window._toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2400);
+        }
+
+        function roundRect(ctx, x, y, w, h, r) {
+            const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + w - radius, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+            ctx.lineTo(x + w, y + h - radius);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+            ctx.lineTo(x + radius, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        // Smart Blended Watermark with Full Position Support (মাঝে / ডানে / বামে / উপরে / নিচে)
+        function drawBlendedSingleSignature(ctx, rect, baseUnit, brandText, opacityPct, posId = 'bottom-right', liftBottomPx = 0) {
+            if (!brandText) return;
+            const alpha = Math.min(0.88, Math.max(0.08, opacityPct / 100));
+            const margin = Math.round(baseUnit * 0.036);
+            const fontSize = Math.max(14, Math.round(baseUnit * (posId === 'center' ? 0.032 : 0.025)));
+            const sig = `© ${brandText}`;
+
+            let tx = rect.x + rect.w - margin;
+            let ty = rect.y + rect.h - margin - liftBottomPx;
+            let align = 'right';
+            let baseline = 'alphabetic';
+
+            switch (posId) {
+                case 'top-left':
+                    tx = rect.x + margin;
+                    ty = rect.y + margin;
+                    align = 'left';
+                    baseline = 'top';
+                    break;
+                case 'top-center':
+                    tx = rect.x + rect.w * 0.5;
+                    ty = rect.y + margin;
+                    align = 'center';
+                    baseline = 'top';
+                    break;
+                case 'top-right':
+                    tx = rect.x + rect.w - margin;
+                    ty = rect.y + margin;
+                    align = 'right';
+                    baseline = 'top';
+                    break;
+                case 'center':
+                    tx = rect.x + rect.w * 0.5;
+                    ty = rect.y + rect.h * 0.48;
+                    align = 'center';
+                    baseline = 'middle';
+                    break;
+                case 'bottom-left':
+                    tx = rect.x + margin;
+                    ty = rect.y + rect.h - margin - liftBottomPx;
+                    align = 'left';
+                    baseline = 'alphabetic';
+                    break;
+                case 'bottom-center':
+                    tx = rect.x + rect.w * 0.5;
+                    ty = rect.y + rect.h - margin - liftBottomPx;
+                    align = 'center';
+                    baseline = 'alphabetic';
+                    break;
+                case 'bottom-right':
+                default:
+                    tx = rect.x + rect.w - margin;
+                    ty = rect.y + rect.h - margin - liftBottomPx;
+                    align = 'right';
+                    baseline = 'alphabetic';
+                    break;
+            }
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(rect.x, rect.y, rect.w, rect.h);
+            ctx.clip();
+
+            ctx.font = `600 ${fontSize}px "Noto Serif Bengali", "Hind Siliguri", sans-serif`;
+            ctx.textAlign = align;
+            ctx.textBaseline = baseline;
+
+            // Soft luminance anchor + overlay blend so watermark looks etched into the image naturally
+            ctx.shadowColor = `rgba(0, 0, 0, ${alpha * 0.52})`;
+            ctx.shadowBlur = Math.max(4, baseUnit * 0.008);
+            ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.92})`;
+            ctx.fillText(sig, tx, ty);
+
+            ctx.shadowColor = 'transparent';
+            ctx.globalCompositeOperation = 'overlay';
+            ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.95, alpha * 1.45)})`;
+            ctx.fillText(sig, tx, ty);
+
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // 3. STUDIO MODE A: PROFESSIONAL & LUXURY PHOTO FRAMES (12 STUDIO FRAMES)
+        // =========================================================================
+        const PRO_FRAMES = [
+            { id: 'editorial-glass', name: '১. এডিটোরিয়াল গ্লাস কার্ড', desc: 'স্মার্ট ফ্রস্টেড কার্ড ও স্টুডিও সিল' },
+            { id: 'cinema-split', name: '২. ওয়াইডস্ক্রিন সিনেমা বার', desc: 'অ্যানামরফিক সিনেমা বার ও প্রো টাইপোগ্রাফি' },
+            { id: 'leica-gallery', name: '৩. লাইকা প্রো গ্যালারি', desc: 'সিগনেচার ডট ও মাস্টার প্রিন্ট বর্ডার' },
+            { id: 'orange-atelier', name: '৪. অরেঞ্জ অ্যাটেলিয়ার কার্ড', desc: 'অবসিডিয়ান গ্লাস ও কমলা অ্যাকসেন্ট' },
+            { id: 'museum-mat', name: '৫. মিউজিয়াম ফাইন-আর্ট ম্যাট', desc: 'ডাবল বেভেলড ম্যাট ও এক্সিবিশন প্লেট' },
+            { id: 'magazine-cover', name: '৬. ভোগ এডিটোরিয়াল কভার', desc: 'হাই-ফ্যাশন মাস্টহেড ও এডিটোরিয়াল রুল' },
+            { id: 'frosted-pill', name: '৭. গ্লাসমরফিক ফ্লোটিং পিল', desc: 'ফ্রস্টেড গ্লাস ব্যাজ ও তারিখ' },
+            { id: 'fine-polaroid', name: '৮. ফাইন-আর্ট পোলারয়েড', desc: 'আর্কাইভাল পেপার ও ক্যালিগ্রাফি সিগনেচার' },
+            { id: 'obsidian-gold', name: '৯. অবসিডিয়ান ও রয়্যাল গোল্ড', desc: 'মেটালিক গোল্ড ডাবল বর্ডার ও ডায়মন্ড' },
+            { id: 'swiss-architect', name: '১০. সুইস আর্কিটেক্ট গ্রিড', desc: 'ভার্টিক্যাল টাইপোগ্রাফি ও স্ট্রাকচারাল গ্রিড' },
+            { id: 'gallery-shadow', name: '১১. এলিভেটেড গ্যালারি শ্যাডো', desc: 'থ্রি-ডি শ্যাডো ম্যাট ও ক্যাপশন' },
+            { id: 'corner-brackets', name: '১২. আর্কিটেকচারাল কর্নার', desc: 'প্রিসিশন অরেঞ্জ কর্নার ব্র্যাকেট' }
+        ];
+
+        const frameState = {
+            img: null,
+            selectedIndex: 0,
+            ratioId: '16:9',
+            panX: 0,
+            panY: 0,
+            rotationDeg: 0,
+            flipX: false,
+            filterId: 'none',
+            textScale: 1.0,
+            sigEnabled: true,
+            sigPos: 'bottom-right',
+            renderPending: false
+        };
+
+        const frameFileInput = document.getElementById('frameFileInput');
+        function startFrameStudioPicker() {
+            frameFileInput.value = '';
+            frameFileInput.click();
+        }
+
+        frameFileInput.addEventListener('change', e => {
+            const file = e.target.files?.[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => initFrameStudioWithImage(img);
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function initFrameStudioWithImage(img) {
+            frameState.img = img;
+            frameState.panX = 0;
+            frameState.panY = 0;
+            frameState.rotationDeg = 0;
+            frameState.flipX = false;
+            const isLand = (img.naturalWidth || img.width) >= (img.naturalHeight || img.height);
+            frameState.ratioId = isLand ? '16:9' : '4:5';
+            frameState.selectedIndex = isLand ? 1 : 0;
+            document.fonts.ready.then(() => navigateTo('pageFrameGallery'));
+        }
+
+        function loadSampleFrameDemo() {
+            const c = createSampleSceneCanvas(0, 1920, 1080);
+            const img = new Image();
+            img.onload = () => initFrameStudioWithImage(img);
+            img.src = c.toDataURL('image/png');
+        }
+
+        function switchFrameTab(tab) {
+            ['layout', 'filter', 'text'].forEach(t => {
+                const btn = document.getElementById(`fTabBtn-${t}`);
+                const panel = document.getElementById(`fTabPanel-${t}`);
+                if (t === tab) {
+                    btn.className = 'py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 btn-orange';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 btn-orange-soft';
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        function renderFrameRatioBars() {
+            const html = SOCIAL_RATIOS.map(r => `
+                <button type="button" onclick="setFrameRatio('${r.id}')"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${r.id === frameState.ratioId ? 'btn-orange' : 'btn-orange-soft'}">
+                    ${r.label}
+                </button>
+            `).join('');
+            const b1 = document.getElementById('frameGalleryRatioBar');
+            const b2 = document.getElementById('frameEditorRatioBar');
+            if (b1) b1.innerHTML = html;
+            if (b2) b2.innerHTML = html;
+            const activeObj = SOCIAL_RATIOS.find(r => r.id === frameState.ratioId) || SOCIAL_RATIOS[0];
+            const badge = document.getElementById('frameActiveRatioBadge');
+            if (badge) badge.textContent = activeObj.label;
+        }
+
+        function setFrameRatio(id) {
+            frameState.ratioId = id;
+            frameState.panX = 0;
+            frameState.panY = 0;
+            renderFrameRatioBars();
+            if (!document.getElementById('pageFrameGallery').classList.contains('hidden')) {
+                buildFrameGalleryGrid();
+            } else {
+                scheduleFrameRender();
+            }
+        }
+
+        function autoMatchFrameRatio() {
+            if (!frameState.img) return;
+            const w = frameState.img.naturalWidth || frameState.img.width;
+            const h = frameState.img.naturalHeight || frameState.img.height;
+            setFrameRatio(w >= h ? '16:9' : '4:5');
+        }
+
+        function fitFramePhoto() {
+            frameState.panX = 0;
+            frameState.panY = 0;
+            frameState.rotationDeg = 0;
+            frameState.flipX = false;
+            scheduleFrameRender();
+            showToast('ছবি পারফেক্টভাবে ফিট করা হয়েছে');
+        }
+
+        function rotateFramePhoto() {
+            frameState.rotationDeg = (frameState.rotationDeg + 90) % 360;
+            scheduleFrameRender();
+        }
+
+        function flipFramePhoto() {
+            frameState.flipX = !frameState.flipX;
+            scheduleFrameRender();
+        }
+
+        function panFramePhoto(dx, dy) {
+            frameState.panX = Math.min(0.45, Math.max(-0.45, +(frameState.panX + dx).toFixed(3)));
+            frameState.panY = Math.min(0.45, Math.max(-0.45, +(frameState.panY + dy).toFixed(3)));
+            scheduleFrameRender();
+        }
+
+        function renderFrameFilterGrid() {
+            const grid = document.getElementById('frameFilterGrid');
+            if (!grid) return;
+            grid.innerHTML = PRO_FILTERS.map(f => `
+                <button type="button" onclick="setFrameFilter('${f.id}')"
+                    class="p-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${f.id === frameState.filterId ? 'btn-orange' : 'btn-orange-soft'}">
+                    <span class="w-4 h-4 rounded-full bg-gradient-to-br ${f.swatch} border border-white/80 shrink-0"></span>
+                    <span class="truncate">${f.label}</span>
+                </button>
+            `).join('');
+        }
+
+        function setFrameFilter(id) {
+            frameState.filterId = id;
+            renderFrameFilterGrid();
+            scheduleFrameRender();
+        }
+
+        function updateFrameTextScale(val) {
+            frameState.textScale = parseFloat(val) || 1.0;
+            document.getElementById('frameTextScaleLabel').textContent = `${Math.round(frameState.textScale * 100)}%`;
+            scheduleFrameRender();
+        }
+
+        function setFrameHeadline(txt) {
+            document.getElementById('fInputHeadline').value = txt;
+            scheduleFrameRender();
+        }
+
+        function toggleFrameSig() {
+            frameState.sigEnabled = !frameState.sigEnabled;
+            const btn = document.getElementById('fSigToggleBtn');
+            btn.textContent = frameState.sigEnabled ? 'চালু আছে' : 'বন্ধ আছে';
+            btn.className = frameState.sigEnabled ? 'px-2.5 py-1 rounded-lg btn-orange text-[11px] font-bold' : 'px-2.5 py-1 rounded-lg btn-orange-soft text-[11px] font-bold';
+            scheduleFrameRender();
+        }
+
+        function renderFrameWatermarkPositions() {
+            const grid = document.getElementById('frameWatermarkPosGrid');
+            if (!grid) return;
+            grid.innerHTML = WATERMARK_POSITIONS.map(p => `
+                <button type="button" onclick="setFrameWatermarkPos('${p.id}')"
+                    class="py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all ${p.id === frameState.sigPos ? 'btn-orange' : 'btn-orange-soft'}">
+                    ${p.label}
+                </button>
+            `).join('');
+        }
+
+        function setFrameWatermarkPos(posId) {
+            frameState.sigPos = posId;
+            renderFrameWatermarkPositions();
+            scheduleFrameRender();
+        }
+
+        function buildFrameGalleryGrid() {
+            const grid = document.getElementById('framesGalleryGrid');
+            const ratioObj = SOCIAL_RATIOS.find(r => r.id === frameState.ratioId) || SOCIAL_RATIOS[0];
+            const cssAspect = ratioObj.w ? `${ratioObj.w} / ${ratioObj.h}` : '16 / 9';
+
+            grid.innerHTML = PRO_FRAMES.map((f, idx) => `
+                <div onclick="openFrameEditorAt(${idx})" class="frame-gallery-card rounded-2xl p-3.5 cursor-pointer flex flex-col justify-between ${idx === frameState.selectedIndex ? 'selected-frame' : ''}">
+                    <div style="aspect-ratio: ${cssAspect};" class="w-full max-h-[260px] mx-auto bg-white/70 rounded-xl overflow-hidden flex items-center justify-center mb-3 p-1.5">
+                        <canvas id="fThumb-${idx}" class="max-w-full max-h-full w-auto h-auto rounded shadow-md"></canvas>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-sm font-bold text-gray-900 truncate">${f.name}</h3>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FF5A00] text-white shrink-0">4K</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1 line-clamp-1">${f.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            PRO_FRAMES.forEach((_, idx) => {
+                const c = document.getElementById(`fThumb-${idx}`);
+                if (c && frameState.img) renderFrameToCanvas(c, idx, 720);
+            });
+        }
+
+        function openFrameEditorAt(idx) {
+            frameState.selectedIndex = idx;
+            navigateTo('pageFrameEditor');
+        }
+
+        function renderFrameQuickPills() {
+            const container = document.getElementById('frameQuickPills');
+            container.innerHTML = PRO_FRAMES.map((f, idx) => `
+                <button type="button" onclick="selectFrameInEditor(${idx})"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${idx === frameState.selectedIndex ? 'btn-orange' : 'btn-orange-soft'}">
+                    ${f.name}
+                </button>
+            `).join('');
+            document.getElementById('frameCountLabel').textContent = `${toBnNum(frameState.selectedIndex + 1)}/১২`;
+        }
+
+        function selectFrameInEditor(idx) {
+            frameState.selectedIndex = idx;
+            renderFrameQuickPills();
+            scheduleFrameRender();
+        }
+
+        function scheduleFrameRender() {
+            if (frameState.renderPending || !frameState.img) return;
+            frameState.renderPending = true;
+            requestAnimationFrame(() => {
+                frameState.renderPending = false;
+                renderFrameCanvas();
+            });
+        }
+
+        function renderFrameCanvas() {
+            if (!frameState.img) return;
+            const canvas = document.getElementById('framePreviewCanvas');
+            renderFrameToCanvas(canvas, frameState.selectedIndex, HD_4K_EDGE);
+            document.getElementById('frameResolutionTag').textContent = `4K HD • ${canvas.width} × ${canvas.height} px`;
+        }
+
+        function drawTopLeftSeal(ctx, cx, cy, radius, accent = '#FF5A00') {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.34)';
+            ctx.shadowBlur = radius * 0.34;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.shadowColor = 'transparent';
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius * 0.88, 0, Math.PI * 2);
+            ctx.strokeStyle = '#0F172A';
+            ctx.lineWidth = Math.max(1.5, radius * 0.045);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius * 0.77, -Math.PI * 0.8, Math.PI * 0.2);
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = Math.max(1.5, radius * 0.05);
+            ctx.stroke();
+
+            ctx.fillStyle = accent;
+            ctx.font = `700 ${Math.round(radius * 0.56)}px "Noto Serif Bengali", serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('অ', cx, cy - radius * 0.14);
+
+            ctx.fillStyle = '#0F172A';
+            ctx.font = `700 ${Math.round(radius * 0.22)}px "Hind Siliguri", sans-serif`;
+            ctx.fillText('অহিদুল', cx, cy + radius * 0.26);
+
+            ctx.fillStyle = '#4B5563';
+            ctx.font = `600 ${Math.round(radius * 0.14)}px "Hind Siliguri", sans-serif`;
+            ctx.fillText('ফটোগ্রাফি', cx, cy + radius * 0.48);
+            ctx.restore();
+        }
+
+        function renderFrameToCanvas(canvas, frameIdx, maxEdge) {
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            const img = frameState.img;
+            const frame = PRO_FRAMES[frameIdx] || PRO_FRAMES[0];
+            const fid = frame.id;
+
+            const brand = document.getElementById('fInputBrand')?.value.trim() || 'অহিদুল ফটোগ্রাফি';
+            const headline = document.getElementById('fInputHeadline')?.value.trim() || 'শুভ সকাল';
+            const subtitle = document.getElementById('fInputSubtitle')?.value.trim() || 'আপনার দিনটি আনন্দময় ও সাফল্যমণ্ডিত হোক';
+            const date1 = document.getElementById('fInputDate1')?.value.trim() || 'আজ শনিবার | ২৮ নভেম্বর, ২০২৬';
+            const date2 = document.getElementById('fInputDate2')?.value.trim() || '১৩ অগ্রহায়ণ, ১৪৩৩ • ১৭ রবিউস সানি, ১৪৪৮';
+            const ts = frameState.textScale || 1.0;
+
+            const natW = img.naturalWidth || img.width;
+            const natH = img.naturalHeight || img.height;
+            const ratioObj = SOCIAL_RATIOS.find(r => r.id === frameState.ratioId) || SOCIAL_RATIOS[0];
+            const targetAspect = (ratioObj.w && ratioObj.h) ? (ratioObj.w / ratioObj.h) : (natW / natH);
+
+            let photoW, photoH;
+            if (targetAspect >= 1) {
+                photoW = maxEdge;
+                photoH = Math.round(maxEdge / targetAspect);
+            } else {
+                photoH = maxEdge;
+                photoW = Math.round(maxEdge * targetAspect);
+            }
+
+            const isLandscape = photoW > photoH * 1.15;
+            const baseUnit = Math.min(photoW, photoH);
+
+            let padTop = 0, padBottom = 0, padLeft = 0, padRight = 0;
+            if (fid === 'cinema-split') {
+                padTop = Math.round(baseUnit * 0.038);
+                padBottom = Math.round(baseUnit * (isLandscape ? 0.21 : 0.175) * Math.max(0.85, Math.min(1.25, ts)));
+            } else if (fid === 'leica-gallery') {
+                padTop = padLeft = padRight = Math.round(baseUnit * 0.056);
+                padBottom = Math.round(baseUnit * 0.16 * Math.max(0.85, ts));
+            } else if (fid === 'museum-mat') {
+                padTop = padLeft = padRight = Math.round(baseUnit * 0.08);
+                padBottom = Math.round(baseUnit * 0.175 * Math.max(0.85, ts));
+            } else if (fid === 'magazine-cover') {
+                padTop = Math.round(baseUnit * 0.135 * Math.max(0.85, ts));
+                padLeft = padRight = Math.round(baseUnit * 0.045);
+                padBottom = Math.round(baseUnit * 0.10 * Math.max(0.85, ts));
+            } else if (fid === 'fine-polaroid') {
+                padTop = padLeft = padRight = Math.round(baseUnit * 0.054);
+                padBottom = Math.round(baseUnit * 0.205 * Math.max(0.85, ts));
+            } else if (fid === 'obsidian-gold') {
+                padTop = padLeft = padRight = Math.round(baseUnit * 0.072);
+                padBottom = Math.round(baseUnit * 0.16 * Math.max(0.85, ts));
+            } else if (fid === 'swiss-architect') {
+                padTop = Math.round(baseUnit * 0.05);
+                padLeft = Math.round(baseUnit * 0.145 * Math.max(0.85, ts));
+                padRight = Math.round(baseUnit * 0.05);
+                padBottom = Math.round(baseUnit * 0.11 * Math.max(0.85, ts));
+            } else if (fid === 'gallery-shadow') {
+                padTop = padLeft = padRight = Math.round(baseUnit * 0.078);
+                padBottom = Math.round(baseUnit * 0.165 * Math.max(0.85, ts));
+            } else if (fid === 'corner-brackets') {
+                padTop = padLeft = padRight = Math.round(baseUnit * 0.062);
+                padBottom = Math.round(baseUnit * 0.15 * Math.max(0.85, ts));
+            }
+
+            const totalW = photoW + padLeft + padRight;
+            const totalH = photoH + padTop + padBottom;
+            canvas.width = totalW;
+            canvas.height = totalH;
+
+            ctx.save();
+
+            // 1. Luxury Outer Frame Matte / Architecture
+            if (fid === 'cinema-split') {
+                const bgGrad = ctx.createLinearGradient(0, 0, 0, totalH);
+                bgGrad.addColorStop(0, '#090D16');
+                bgGrad.addColorStop(1, '#111827');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, totalW, totalH);
+                // Top & Bottom cinema accent lines
+                ctx.fillStyle = 'rgba(255, 90, 0, 0.75)';
+                ctx.fillRect(0, padTop - Math.max(2, Math.round(baseUnit * 0.003)), totalW, Math.max(2, Math.round(baseUnit * 0.003)));
+                ctx.fillStyle = '#FF5A00';
+                ctx.fillRect(0, padTop + photoH, totalW, Math.max(3, Math.round(baseUnit * 0.0055)));
+            } else if (['leica-gallery', 'museum-mat', 'fine-polaroid', 'swiss-architect', 'corner-brackets'].includes(fid)) {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, totalW, totalH);
+            } else if (fid === 'magazine-cover') {
+                ctx.fillStyle = '#FAF8F5';
+                ctx.fillRect(0, 0, totalW, totalH);
+                const rY = padTop - Math.round(baseUnit * 0.016);
+                ctx.strokeStyle = '#111827';
+                ctx.lineWidth = Math.max(1.5, baseUnit * 0.0025);
+                ctx.beginPath();
+                ctx.moveTo(padLeft, rY);
+                ctx.lineTo(totalW - padRight, rY);
+                ctx.stroke();
+            } else if (fid === 'obsidian-gold') {
+                const obsGrad = ctx.createLinearGradient(0, 0, totalW, totalH);
+                obsGrad.addColorStop(0, '#0B0F19');
+                obsGrad.addColorStop(1, '#161E31');
+                ctx.fillStyle = obsGrad;
+                ctx.fillRect(0, 0, totalW, totalH);
+
+                // Metallic Gold Gradient Border
+                const goldGrad = ctx.createLinearGradient(0, 0, totalW, totalH);
+                goldGrad.addColorStop(0, '#FDE68A');
+                goldGrad.addColorStop(0.5, '#D97706');
+                goldGrad.addColorStop(1, '#FBBF24');
+
+                const m1 = Math.round(baseUnit * 0.02);
+                const m2 = Math.round(baseUnit * 0.03);
+                ctx.strokeStyle = goldGrad;
+                ctx.lineWidth = Math.max(1.8, baseUnit * 0.0028);
+                ctx.strokeRect(m1, m1, totalW - m1 * 2, totalH - m1 * 2);
+
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+                ctx.lineWidth = Math.max(1, baseUnit * 0.0014);
+                ctx.strokeRect(m2, m2, totalW - m2 * 2, totalH - m2 * 2);
+            } else if (fid === 'gallery-shadow') {
+                ctx.fillStyle = '#F1F5F9';
+                ctx.fillRect(0, 0, totalW, totalH);
+                // Multi-layered realistic gallery shadow
+                ctx.save();
+                ctx.shadowColor = 'rgba(15, 23, 42, 0.24)';
+                ctx.shadowBlur = baseUnit * 0.055;
+                ctx.shadowOffsetY = baseUnit * 0.022;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(padLeft, padTop, photoW, photoH);
+                ctx.restore();
+            }
+
+            if (fid === 'corner-brackets') {
+                const thick = Math.round(baseUnit * 0.015);
+                const len = Math.round(baseUnit * 0.20);
+                ctx.fillStyle = '#FF5A00';
+                // Top-Left & Bottom-Right Signature Orange Brackets
+                ctx.fillRect(0, 0, len, thick);
+                ctx.fillRect(0, 0, thick, len);
+                ctx.fillRect(totalW - len, totalH - thick, len, thick);
+                ctx.fillRect(totalW - thick, totalH - len, thick, len);
+
+                // Subtle Dark Architectural Hairline around Photo
+                const inset = Math.round(baseUnit * 0.012);
+                ctx.strokeStyle = 'rgba(17, 24, 39, 0.16)';
+                ctx.lineWidth = Math.max(1, baseUnit * 0.0016);
+                ctx.strokeRect(padLeft - inset, padTop - inset, photoW + inset * 2, photoH + inset * 2);
+            }
+
+            // 2. Draw Fitted Filtered Photo
+            const photoRect = { x: padLeft, y: padTop, w: photoW, h: photoH };
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(padLeft, padTop, photoW, photoH);
+            ctx.clip();
+
+            const fObj = PRO_FILTERS.find(f => f.id === frameState.filterId) || PRO_FILTERS[0];
+            if (fObj.filter && fObj.filter !== 'none') ctx.filter = fObj.filter;
+
+            const isRot90 = frameState.rotationDeg === 90 || frameState.rotationDeg === 270;
+            const sW = isRot90 ? natH : natW;
+            const sH = isRot90 ? natW : natH;
+            const scale = Math.max(photoW / sW, photoH / sH);
+            const drawW = sW * scale;
+            const drawH = sH * scale;
+            const cx = padLeft + photoW * 0.5 + frameState.panX * photoW;
+            const cy = padTop + photoH * 0.5 + frameState.panY * photoH;
+
+            ctx.translate(cx, cy);
+            ctx.rotate((frameState.rotationDeg * Math.PI) / 180);
+            ctx.scale(frameState.flipX ? -1 : 1, 1);
+            if (isRot90) ctx.drawImage(img, -drawH * 0.5, -drawW * 0.5, drawH, drawW);
+            else ctx.drawImage(img, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
+
+            ctx.filter = 'none';
+            if (fObj.tint) {
+                ctx.fillStyle = fObj.tint;
+                ctx.fillRect(-drawW, -drawH, drawW * 2, drawH * 2);
+            }
+            ctx.restore();
+
+            // Fine-Art Inner Bevel Borders
+            if (fid === 'museum-mat') {
+                const inset1 = Math.round(baseUnit * 0.01);
+                const inset2 = Math.round(baseUnit * 0.018);
+                ctx.strokeStyle = '#9CA3AF';
+                ctx.lineWidth = Math.max(1.2, baseUnit * 0.002);
+                ctx.strokeRect(padLeft - inset1, padTop - inset1, photoW + inset1 * 2, photoH + inset1 * 2);
+                ctx.strokeStyle = '#E5E7EB';
+                ctx.lineWidth = Math.max(1, baseUnit * 0.0014);
+                ctx.strokeRect(padLeft - inset2, padTop - inset2, photoW + inset2 * 2, photoH + inset2 * 2);
+            } else if (fid === 'fine-polaroid') {
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.08)';
+                ctx.lineWidth = Math.max(1, baseUnit * 0.0018);
+                ctx.strokeRect(padLeft, padTop, photoW, photoH);
+            }
+
+            // 3. Blended Single Watermark on Photo (Supports all 7 positions)
+            if (frameState.sigEnabled) {
+                const sigOp = parseInt(document.getElementById('fSigOpacity')?.value || '42', 10);
+                const hasOverlay = ['editorial-glass', 'orange-atelier', 'frosted-pill'].includes(fid);
+                const isBottomPos = ['bottom-left', 'bottom-center', 'bottom-right'].includes(frameState.sigPos);
+                const liftPx = (hasOverlay && isBottomPos) ? Math.round(baseUnit * 0.25) : 0;
+                drawBlendedSingleSignature(ctx, photoRect, baseUnit, brand, sigOp, frameState.sigPos, liftPx);
+            }
+
+            // 4. Professional Typography & Frame Elements
+            if (fid === 'editorial-glass' || fid === 'orange-atelier') {
+                const isOrange = fid === 'orange-atelier';
+                const sealR = Math.round(baseUnit * (isLandscape ? 0.052 : 0.062) * Math.min(1.2, Math.max(0.85, ts)));
+                const sealM = Math.round(baseUnit * 0.042);
+                drawTopLeftSeal(ctx, padLeft + sealM + sealR, padTop + sealM + sealR, sealR, isOrange ? '#FF5A00' : '#F59E0B');
+
+                const cardMarginX = Math.round(photoW * (isLandscape ? 0.13 : 0.045));
+                const cardMarginB = Math.round(photoH * 0.042);
+                const cardW = photoW - cardMarginX * 2;
+                const cardH = Math.round(baseUnit * (isLandscape ? 0.205 : 0.245) * Math.max(0.85, Math.min(1.25, ts)));
+                const cardX = padLeft + cardMarginX;
+                const cardY = padTop + photoH - cardMarginB - cardH;
+
+                ctx.save();
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.46)';
+                ctx.shadowBlur = baseUnit * 0.034;
+                ctx.shadowOffsetY = baseUnit * 0.012;
+                ctx.fillStyle = isOrange ? 'rgba(12, 18, 32, 0.91)' : 'rgba(11, 46, 58, 0.91)';
+                roundRect(ctx, cardX, cardY, cardW, cardH, baseUnit * 0.02);
+                ctx.fill();
+                ctx.strokeStyle = isOrange ? 'rgba(255, 90, 0, 0.55)' : 'rgba(255, 255, 255, 0.22)';
+                ctx.lineWidth = Math.max(1.3, baseUnit * 0.0022);
+                ctx.stroke();
+                ctx.restore();
+
+                const inX = Math.round(cardW * 0.035);
+                const inY = Math.round(cardH * 0.14);
+                const barW = Math.max(3.5, Math.round(baseUnit * 0.006));
+                ctx.fillStyle = isOrange ? '#FF5A00' : '#FACC15';
+                roundRect(ctx, cardX + inX, cardY + inY, barW, cardH - inY * 2, barW / 2);
+                ctx.fill();
+
+                const tx = cardX + inX + barW + Math.round(baseUnit * 0.022);
+                const maxW = cardW - (tx - cardX) - inX;
+
+                const hSize = Math.round(baseUnit * 0.042 * ts);
+                ctx.fillStyle = isOrange ? '#FF7A2F' : '#FACC15';
+                ctx.font = `700 ${hSize}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'left';
+                ctx.fillText(headline, tx, cardY + inY + hSize * 0.85, maxW);
+
+                const sSize = Math.round(baseUnit * 0.022 * ts);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `500 ${sSize}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(subtitle, tx, cardY + inY + hSize * 0.85 + sSize * 1.4, maxW);
+
+                const divY = cardY + cardH * 0.59;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+                ctx.lineWidth = Math.max(1, baseUnit * 0.0014);
+                ctx.beginPath();
+                ctx.moveTo(tx, divY);
+                ctx.lineTo(cardX + cardW - inX, divY);
+                ctx.stroke();
+
+                const d1Size = Math.round(baseUnit * 0.02 * ts);
+                ctx.fillStyle = '#F3F4F6';
+                ctx.font = `600 ${d1Size}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(date1, tx, divY + d1Size * 1.4, maxW);
+
+                const d2Size = Math.round(baseUnit * 0.017 * ts);
+                ctx.fillStyle = '#CBD5E1';
+                ctx.font = `400 ${d2Size}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(date2, tx, divY + d1Size * 1.4 + d2Size * 1.35, maxW * 0.68);
+
+                ctx.fillStyle = isOrange ? '#FDBA74' : '#FDE047';
+                ctx.font = `600 ${d2Size}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'right';
+                ctx.fillText(`© ${brand}`, cardX + cardW - inX, divY + d1Size * 1.4 + d2Size * 1.35);
+
+            } else if (fid === 'cinema-split') {
+                const side = Math.round(totalW * 0.042);
+                const midY = padTop + photoH + padBottom * 0.45;
+                const hSize = Math.round(baseUnit * 0.04 * ts);
+                ctx.fillStyle = '#FF7A2F';
+                ctx.font = `700 ${hSize}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'left';
+                ctx.fillText(headline, side, midY - baseUnit * 0.01 * ts, totalW * 0.46);
+
+                const sSize = Math.round(baseUnit * 0.02 * ts);
+                ctx.fillStyle = '#E2E8F0';
+                ctx.font = `500 ${sSize}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(subtitle, side, midY + hSize * 0.72, totalW * 0.48);
+
+                const d1Size = Math.round(baseUnit * 0.02 * ts);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `600 ${d1Size}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'right';
+                ctx.fillText(date1, totalW - side, midY - baseUnit * 0.014 * ts, totalW * 0.45);
+
+                const d2Size = Math.round(baseUnit * 0.017 * ts);
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = `400 ${d2Size}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(`${date2}  •  © ${brand}`, totalW - side, midY + d1Size * 0.85, totalW * 0.48);
+
+            } else if (fid === 'leica-gallery') {
+                const footY = padTop + photoH + padBottom * 0.48;
+                // Iconic Leica-inspired Orange Studio Badge
+                ctx.fillStyle = '#FF5A00';
+                ctx.beginPath();
+                ctx.arc(padLeft + baseUnit * 0.014, footY - baseUnit * 0.008, baseUnit * 0.014, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#111827';
+                ctx.font = `700 ${Math.round(baseUnit * 0.03 * ts)}px "Noto Serif Bengali", serif`;
+                ctx.textAlign = 'left';
+                ctx.fillText(brand, padLeft + baseUnit * 0.04, footY);
+
+                ctx.fillStyle = '#6B7280';
+                ctx.font = `600 ${Math.round(baseUnit * 0.015 * ts)}px "Plus Jakarta Sans", sans-serif`;
+                ctx.fillText('4K MASTER ARCHIVE • STUDIO EDITION', padLeft + baseUnit * 0.04, footY + baseUnit * 0.026 * ts);
+
+                ctx.fillStyle = '#111827';
+                ctx.font = `600 ${Math.round(baseUnit * 0.019 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'right';
+                ctx.fillText(date1, totalW - padRight, footY);
+
+                ctx.fillStyle = '#6B7280';
+                ctx.font = `400 ${Math.round(baseUnit * 0.016 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(date2, totalW - padRight, footY + baseUnit * 0.025 * ts);
+
+            } else if (fid === 'museum-mat' || fid === 'gallery-shadow' || fid === 'corner-brackets') {
+                const footY = padTop + photoH + padBottom * 0.52;
+                ctx.fillStyle = fid === 'corner-brackets' ? '#FF5A00' : '#111827';
+                ctx.font = `700 ${Math.round(baseUnit * 0.03 * ts)}px "Noto Serif Bengali", serif`;
+                ctx.textAlign = 'left';
+                ctx.fillText(`© ${brand}`, padLeft, footY);
+
+                ctx.fillStyle = '#4B5563';
+                ctx.font = `500 ${Math.round(baseUnit * 0.017 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(headline, padLeft, footY + baseUnit * 0.025 * ts);
+
+                ctx.fillStyle = '#FF5A00';
+                ctx.font = `600 ${Math.round(baseUnit * 0.019 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'right';
+                ctx.fillText(date1, totalW - padRight, footY);
+
+                ctx.fillStyle = '#6B7280';
+                ctx.font = `400 ${Math.round(baseUnit * 0.016 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(date2, totalW - padRight, footY + baseUnit * 0.025 * ts);
+
+            } else if (fid === 'magazine-cover') {
+                ctx.fillStyle = '#111827';
+                ctx.font = `700 ${Math.round(baseUnit * 0.044 * ts)}px "Noto Serif Bengali", serif`;
+                ctx.textAlign = 'center';
+                ctx.fillText(brand, totalW / 2, padTop * 0.52);
+
+                ctx.fillStyle = '#FF5A00';
+                ctx.font = `600 ${Math.round(baseUnit * 0.017 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(`${date1}  •  ${date2}`, totalW / 2, padTop * 0.78);
+
+                const footY = padTop + photoH + padBottom * 0.62;
+                ctx.fillStyle = '#111827';
+                ctx.font = `700 ${Math.round(baseUnit * 0.022 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'left';
+                ctx.fillText(headline, padLeft, footY);
+
+                ctx.fillStyle = '#6B7280';
+                ctx.font = `500 ${Math.round(baseUnit * 0.018 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'right';
+                ctx.fillText(`© ${brand}`, totalW - padRight, footY);
+
+            } else if (fid === 'frosted-pill') {
+                const sealR = Math.round(baseUnit * 0.052 * Math.min(1.2, Math.max(0.85, ts)));
+                drawTopLeftSeal(ctx, padLeft + baseUnit * 0.04 + sealR, padTop + baseUnit * 0.04 + sealR, sealR, '#FF5A00');
+
+                const pillMX = Math.round(photoW * (isLandscape ? 0.14 : 0.042));
+                const pillMB = Math.round(photoH * 0.042);
+                const pillH = Math.round(baseUnit * 0.132 * Math.max(0.85, Math.min(1.2, ts)));
+                const pillY = padTop + photoH - pillMB - pillH;
+                const pillX = padLeft + pillMX;
+                const pillW = photoW - pillMX * 2;
+
+                ctx.save();
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
+                ctx.shadowBlur = baseUnit * 0.025;
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+                roundRect(ctx, pillX, pillY, pillW, pillH, baseUnit * 0.02);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255, 90, 0, 0.35)';
+                ctx.lineWidth = Math.max(1.2, baseUnit * 0.002);
+                ctx.stroke();
+                ctx.restore();
+
+                const px = pillX + baseUnit * 0.032;
+                ctx.fillStyle = '#111827';
+                ctx.font = `700 ${Math.round(baseUnit * 0.028 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'left';
+                ctx.fillText(`© ${brand}`, px, pillY + pillH * 0.44);
+
+                ctx.fillStyle = '#FF5A00';
+                ctx.font = `600 ${Math.round(baseUnit * 0.018 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(date1, px, pillY + pillH * 0.78);
+
+                ctx.fillStyle = '#4B5563';
+                ctx.font = `500 ${Math.round(baseUnit * 0.016 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'right';
+                ctx.fillText(date2, pillX + pillW - baseUnit * 0.032, pillY + pillH * 0.78);
+
+            } else if (fid === 'fine-polaroid') {
+                const cx = totalW / 2;
+                const sy = padTop + photoH + padBottom * 0.42;
+                ctx.fillStyle = '#111827';
+                ctx.font = `400 ${Math.round(baseUnit * 0.046 * ts)}px "Galada", cursive`;
+                ctx.textAlign = 'center';
+                ctx.fillText(brand, cx, sy);
+
+                ctx.fillStyle = '#FF5A00';
+                ctx.font = `600 ${Math.round(baseUnit * 0.018 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(date1, cx, sy + baseUnit * 0.038 * ts);
+
+                ctx.fillStyle = '#6B7280';
+                ctx.font = `400 ${Math.round(baseUnit * 0.015 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(date2, cx, sy + baseUnit * 0.064 * ts);
+
+            } else if (fid === 'obsidian-gold') {
+                const footY = padTop + photoH + padBottom * 0.54;
+                ctx.fillStyle = '#FBBF24';
+                ctx.font = `700 ${Math.round(baseUnit * 0.03 * ts)}px "Noto Serif Bengali", serif`;
+                ctx.textAlign = 'left';
+                ctx.fillText(`© ${brand}`, padLeft, footY);
+
+                ctx.fillStyle = '#F3F4F6';
+                ctx.font = `500 ${Math.round(baseUnit * 0.018 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'right';
+                ctx.fillText(date1, totalW - padRight, footY - baseUnit * 0.008 * ts);
+
+                ctx.fillStyle = '#9CA3AF';
+                ctx.font = `400 ${Math.round(baseUnit * 0.015 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.fillText(date2, totalW - padRight, footY + baseUnit * 0.022 * ts);
+
+            } else if (fid === 'swiss-architect') {
+                // Structural vertical rule line
+                const ruleX = padLeft * 0.84;
+                ctx.strokeStyle = 'rgba(17, 24, 39, 0.14)';
+                ctx.lineWidth = Math.max(1, baseUnit * 0.0016);
+                ctx.beginPath();
+                ctx.moveTo(ruleX, padTop);
+                ctx.lineTo(ruleX, padTop + photoH);
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(padLeft * 0.54, padTop + photoH);
+                ctx.rotate(-Math.PI / 2);
+                ctx.fillStyle = '#111827';
+                ctx.font = `700 ${Math.round(baseUnit * 0.029 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'left';
+                ctx.fillText(`© ${brand}`, 0, 0);
+                ctx.restore();
+
+                ctx.fillStyle = '#FF5A00';
+                ctx.beginPath();
+                ctx.arc(padLeft * 0.48, padTop + baseUnit * 0.024, baseUnit * 0.016, 0, Math.PI * 2);
+                ctx.fill();
+
+                const footY = padTop + photoH + padBottom * 0.58;
+                ctx.fillStyle = '#111827';
+                ctx.font = `600 ${Math.round(baseUnit * 0.019 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'left';
+                ctx.fillText(date1, padLeft, footY);
+
+                ctx.fillStyle = '#6B7280';
+                ctx.font = `400 ${Math.round(baseUnit * 0.017 * ts)}px "Hind Siliguri", sans-serif`;
+                ctx.textAlign = 'right';
+                ctx.fillText(date2, totalW - padRight, footY);
+            }
+
+            ctx.restore();
+        }
+
+        function downloadFrame4K() {
+            if (!frameState.img) return;
+            const c = document.createElement('canvas');
+            renderFrameToCanvas(c, frameState.selectedIndex, HD_4K_EDGE);
+            const slug = PRO_FRAMES[frameState.selectedIndex].id;
+            c.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.download = `Ohidul-Frame-4K-${slug}-${Date.now()}.png`;
+                a.href = url;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+                showToast('4K HD ফ্রেম ছবি সেভ হয়েছে!');
+            }, 'image/png', 1.0);
+        }
+
+
+        // =========================================================================
+        // 4. STUDIO MODE B: INDEPENDENT PRO COLLAGE STUDIO (1 TO 10 PHOTOS)
+        // =========================================================================
+        const COLLAGE_STYLES = [
+            { id: 'balanced', label: '১. ব্যালেন্সড গ্রিড', desc: 'সুষম সারি ও কলাম' },
+            { id: 'hero-left', label: '২. ম্যাগাজিন হিরো বামে', desc: 'বামে বড় ফিচার + ডানে গ্রিড' },
+            { id: 'hero-top', label: '৩. এডিটোরিয়াল হিরো উপরে', desc: 'উপরে বড় ফিচার + নিচে গ্রিড' },
+            { id: 'mosaic', label: '৪. মডার্ন মোজাইক', desc: 'আর্টিস্টিক অ্যাসিমেট্রিক টাইল' },
+            { id: 'center-focus', label: '৫. সেন্টার ফোকাস', desc: 'মাঝখানে হিরো ও দুই পাশে গ্যালারি' },
+            { id: 'columns', label: '৬. প্যানোরামা স্ট্রিপ', desc: 'সিনেমাটিক কলাম স্ট্রিপ' }
+        ];
+
+        const COLLAGE_BACKGROUNDS = [
+            { id: 'white', label: 'পিওর হোয়াইট', css: 'bg-white', fill: '#FFFFFF' },
+            { id: 'warm', label: 'ওয়ার্ম ক্রিম', css: 'bg-[#FFF5EE]', fill: '#FFF5EE' },
+            { id: 'charcoal', label: 'ডার্ক স্টুডিও', css: 'bg-slate-900', fill: '#0F172A' },
+            { id: 'black', label: 'পিচ ব্ল্যাক', css: 'bg-black', fill: '#050505' },
+            { id: 'orange-grad', label: 'অরেঞ্জ গ্লো', css: 'bg-gradient-to-br from-orange-500 to-amber-500', grad: ['#FF5A00', '#F59E0B'] },
+            { id: 'sunset-grad', label: 'সানসেট প্যাস্টেল', css: 'bg-gradient-to-br from-rose-200 to-amber-100', grad: ['#FECDD3', '#FEF3C7'] },
+            { id: 'ocean-grad', label: 'ডিপ ওশান', css: 'bg-gradient-to-br from-slate-800 to-teal-900', grad: ['#1E293B', '#134E4A'] },
+            { id: 'gold-grad', label: 'রয়্যাল গোল্ড', css: 'bg-gradient-to-br from-amber-200 to-yellow-500', grad: ['#FDE68A', '#EAB308'] }
+        ];
+
+        const collageState = {
+            items: [],
+            activeSlot: 0,
+            styleId: 'balanced',
+            ratioId: '1:1',
+            gapPx: 14,
+            radiusPx: 18,
+            bgId: 'white',
+            filterId: 'none',
+            sigEnabled: true,
+            sigPos: 'bottom-right',
+            renderPending: false
+        };
+
+        const collageFileInput = document.getElementById('collageFileInput');
+        const collageSlotReplaceInput = document.getElementById('collageSlotReplaceInput');
+
+        function startCollageStudioPicker() {
+            collageFileInput.value = '';
+            collageFileInput.click();
+        }
+
+        function addMoreCollagePhotos() {
+            if (collageState.items.length >= 10) {
+                showToast('সর্বোচ্চ ১০টি ছবি যোগ করা যাবে');
+                return;
+            }
+            collageFileInput.value = '';
+            collageFileInput.click();
+        }
+
+        collageFileInput.addEventListener('change', e => {
+            const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+            if (!files.length) return;
+            const isAlreadyInCollage = !document.getElementById('pageCollageStudio').classList.contains('hidden');
+            const remainingSpace = isAlreadyInCollage ? Math.max(0, 10 - collageState.items.length) : 10;
+            const selected = files.slice(0, remainingSpace || 10);
+
+            let loaded = [];
+            let count = 0;
+            selected.forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        loaded[idx] = { img, panX: 0, panY: 0, rotationDeg: 0, flipX: false };
+                        count++;
+                        if (count === selected.length) {
+                            const valid = loaded.filter(Boolean);
+                            if (isAlreadyInCollage && collageState.items.length > 0) {
+                                collageState.items = [...collageState.items, ...valid].slice(0, 10);
+                                renderCollageUI();
+                                scheduleCollageRender();
+                                showToast(`মোট ${toBnNum(collageState.items.length)}টি ছবি কোলাজে যুক্ত হয়েছে`);
+                            } else {
+                                collageState.items = valid;
+                                collageState.activeSlot = 0;
+                                collageState.styleId = valid.length >= 3 ? 'hero-left' : 'balanced';
+                                document.fonts.ready.then(() => navigateTo('pageCollageStudio'));
+                            }
+                        }
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        function replaceCollageSlot() {
+            collageSlotReplaceInput.value = '';
+            collageSlotReplaceInput.click();
+        }
+
+        collageSlotReplaceInput.addEventListener('change', e => {
+            const file = e.target.files?.[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    collageState.items[collageState.activeSlot] = { img, panX: 0, panY: 0, rotationDeg: 0, flipX: false };
+                    renderCollageUI();
+                    scheduleCollageRender();
+                    showToast(`ছবি ${toBnNum(collageState.activeSlot + 1)} পরিবর্তন করা হয়েছে`);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function loadSampleCollageDemo() {
+            const items = [];
+            let done = 0;
+            const total = 6;
+            for (let i = 0; i < total; i++) {
+                const c = createSampleSceneCanvas(i, 1200, 1200);
+                const img = new Image();
+                img.onload = () => {
+                    items[i] = { img, panX: 0, panY: 0, rotationDeg: 0, flipX: false };
+                    done++;
+                    if (done === total) {
+                        collageState.items = items;
+                        collageState.activeSlot = 0;
+                        collageState.styleId = 'mosaic';
+                        document.fonts.ready.then(() => navigateTo('pageCollageStudio'));
+                    }
+                };
+                img.src = c.toDataURL('image/png');
+            }
+        }
+
+        function switchCollageTab(tab) {
+            ['grid', 'style', 'filter'].forEach(t => {
+                const btn = document.getElementById(`cTabBtn-${t}`);
+                const panel = document.getElementById(`cTabPanel-${t}`);
+                if (t === tab) {
+                    btn.className = 'py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 btn-orange';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 btn-orange-soft';
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        function renderCollageUI() {
+            const count = collageState.items.length;
+            if (collageState.activeSlot >= count) collageState.activeSlot = Math.max(0, count - 1);
+
+            document.getElementById('collageCountHeader').textContent = toBnNum(count);
+            document.getElementById('collagePhotoCountTag').textContent = `${toBnNum(count)}টি ছবি`;
+            document.getElementById('activeCollageSlotBadge').textContent = toBnNum(collageState.activeSlot + 1);
+
+            // Layout styles
+            document.getElementById('collageStyleButtons').innerHTML = COLLAGE_STYLES.map(s => `
+                <button type="button" onclick="setCollageStyle('${s.id}')"
+                    class="p-2.5 rounded-xl text-left transition-all ${s.id === collageState.styleId ? 'btn-orange' : 'btn-orange-soft'}">
+                    <div class="text-xs font-bold truncate">${s.label}</div>
+                    <div class="text-[10px] opacity-80 truncate">${s.desc}</div>
+                </button>
+            `).join('');
+
+            // Slot buttons (1 to N)
+            let slotsHtml = '';
+            for (let i = 0; i < count; i++) {
+                slotsHtml += `
+                    <button type="button" onclick="selectCollageSlot(${i})"
+                        class="py-2 rounded-xl text-xs font-bold transition-all ${i === collageState.activeSlot ? 'btn-orange' : 'btn-orange-soft'}">
+                        #${toBnNum(i + 1)}
+                    </button>
+                `;
+            }
+            if (count < 10) {
+                slotsHtml += `
+                    <button type="button" onclick="addMoreCollagePhotos()"
+                        class="py-2 rounded-xl border border-dashed border-[#FF5A00] text-[#FF5A00] hover:bg-orange-50 text-xs font-bold transition-all">
+                        + যোগ
+                    </button>
+                `;
+            }
+            document.getElementById('collageSlotsGrid').innerHTML = slotsHtml;
+
+            // Ratios
+            const cRatios = SOCIAL_RATIOS.filter(r => r.id !== 'orig');
+            document.getElementById('collageRatioButtons').innerHTML = cRatios.map(r => `
+                <button type="button" onclick="setCollageRatio('${r.id}')"
+                    class="px-2 py-1.5 rounded-xl text-xs font-bold transition-all ${r.id === collageState.ratioId ? 'btn-orange' : 'btn-orange-soft'}">
+                    ${r.label}
+                </button>
+            `).join('');
+            const activeRatioObj = cRatios.find(r => r.id === collageState.ratioId) || cRatios[2];
+            document.getElementById('collageRatioBadge').textContent = activeRatioObj.label;
+
+            // Backgrounds
+            document.getElementById('collageBgSwatches').innerHTML = COLLAGE_BACKGROUNDS.map(b => `
+                <button type="button" onclick="setCollageBg('${b.id}')" title="${b.label}"
+                    class="h-9 rounded-xl ${b.css} border-2 transition-all ${b.id === collageState.bgId ? 'border-[#FF5A00] scale-105 shadow-md' : 'border-gray-200'}">
+                </button>
+            `).join('');
+
+            // Filters
+            document.getElementById('collageFilterGrid').innerHTML = PRO_FILTERS.map(f => `
+                <button type="button" onclick="setCollageFilter('${f.id}')"
+                    class="p-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${f.id === collageState.filterId ? 'btn-orange' : 'btn-orange-soft'}">
+                    <span class="w-4 h-4 rounded-full bg-gradient-to-br ${f.swatch} border border-white/80 shrink-0"></span>
+                    <span class="truncate">${f.label}</span>
+                </button>
+            `).join('');
+
+            // Watermark Positions
+            document.getElementById('collageWatermarkPosGrid').innerHTML = WATERMARK_POSITIONS.map(p => `
+                <button type="button" onclick="setCollageWatermarkPos('${p.id}')"
+                    class="py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all ${p.id === collageState.sigPos ? 'btn-orange' : 'btn-orange-soft'}">
+                    ${p.label}
+                </button>
+            `).join('');
+        }
+
+        function setCollageStyle(id) { collageState.styleId = id; renderCollageUI(); scheduleCollageRender(); }
+        function selectCollageSlot(idx) { collageState.activeSlot = idx; renderCollageUI(); scheduleCollageRender(); }
+        function setCollageRatio(id) { collageState.ratioId = id; renderCollageUI(); scheduleCollageRender(); }
+        function setCollageBg(id) { collageState.bgId = id; renderCollageUI(); scheduleCollageRender(); }
+        function setCollageFilter(id) { collageState.filterId = id; renderCollageUI(); scheduleCollageRender(); }
+        function setCollageWatermarkPos(posId) { collageState.sigPos = posId; renderCollageUI(); scheduleCollageRender(); }
+
+        function updateCollageMetrics() {
+            collageState.gapPx = parseInt(document.getElementById('cGapRange').value || '14', 10);
+            collageState.radiusPx = parseInt(document.getElementById('cRadiusRange').value || '18', 10);
+            document.getElementById('cGapLabel').textContent = `${collageState.gapPx}px`;
+            document.getElementById('cRadiusLabel').textContent = `${collageState.radiusPx}px`;
+            scheduleCollageRender();
+        }
+
+        function rotateCollageSlot() {
+            const it = collageState.items[collageState.activeSlot];
+            if (!it) return;
+            it.rotationDeg = (it.rotationDeg + 90) % 360;
+            scheduleCollageRender();
+        }
+
+        function flipCollageSlot() {
+            const it = collageState.items[collageState.activeSlot];
+            if (!it) return;
+            it.flipX = !it.flipX;
+            scheduleCollageRender();
+        }
+
+        function panCollageSlot(dx, dy) {
+            const it = collageState.items[collageState.activeSlot];
+            if (!it) return;
+            it.panX = Math.min(0.45, Math.max(-0.45, +(it.panX + dx).toFixed(3)));
+            it.panY = Math.min(0.45, Math.max(-0.45, +(it.panY + dy).toFixed(3)));
+            scheduleCollageRender();
+        }
+
+        function resetCollageSlotPan() {
+            const it = collageState.items[collageState.activeSlot];
+            if (!it) return;
+            it.panX = 0; it.panY = 0; it.rotationDeg = 0; it.flipX = false;
+            scheduleCollageRender();
+        }
+
+        function removeCollageSlot() {
+            if (collageState.items.length <= 1) {
+                showToast('কোলাজে কমপক্ষে ১টি ছবি থাকতে হবে');
+                return;
+            }
+            collageState.items.splice(collageState.activeSlot, 1);
+            collageState.activeSlot = Math.max(0, collageState.activeSlot - 1);
+            renderCollageUI();
+            scheduleCollageRender();
+        }
+
+        function shuffleCollagePhotos() {
+            if (collageState.items.length < 2) return;
+            for (let i = collageState.items.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [collageState.items[i], collageState.items[j]] = [collageState.items[j], collageState.items[i]];
+            }
+            renderCollageUI();
+            scheduleCollageRender();
+        }
+
+        function toggleCollageSig() {
+            collageState.sigEnabled = !collageState.sigEnabled;
+            const btn = document.getElementById('cSigToggleBtn');
+            btn.textContent = collageState.sigEnabled ? 'চালু আছে' : 'বন্ধ আছে';
+            btn.className = collageState.sigEnabled ? 'px-2.5 py-1 rounded-lg btn-orange text-[11px] font-bold' : 'px-2.5 py-1 rounded-lg btn-orange-soft text-[11px] font-bold';
+            scheduleCollageRender();
+        }
+
+        function scheduleCollageRender() {
+            if (collageState.renderPending || !collageState.items.length) return;
+            collageState.renderPending = true;
+            requestAnimationFrame(() => {
+                collageState.renderPending = false;
+                renderCollageCanvas();
+            });
+        }
+
+        function subdivideArea(x, y, w, h, count, gap, asymmetric = false) {
+            if (count <= 0) return [];
+            if (count === 1) return [{ x, y, w, h }];
+
+            const isWide = w >= h;
+            let numRows;
+            if (count === 2) numRows = isWide ? 1 : 2;
+            else if (count <= 4) numRows = 2;
+            else if (count <= 8) numRows = isWide ? 2 : 3;
+            else numRows = 3;
+
+            const basePerRow = Math.floor(count / numRows);
+            const remainder = count % numRows;
+            const rowCounts = [];
+            for (let r = 0; r < numRows; r++) {
+                rowCounts.push(basePerRow + (r < remainder ? 1 : 0));
+            }
+
+            const rects = [];
+            const totalGapY = gap * (numRows - 1);
+            const rowH = (h - totalGapY) / numRows;
+
+            for (let r = 0; r < numRows; r++) {
+                const cols = rowCounts[r];
+                const ry = y + r * (rowH + gap);
+                const totalGapX = gap * (cols - 1);
+                const availW = w - totalGapX;
+
+                let weights = Array(cols).fill(1);
+                if (asymmetric && cols === 2) {
+                    weights = (r % 2 === 0) ? [1.32, 0.68] : [0.68, 1.32];
+                } else if (asymmetric && cols === 3) {
+                    weights = (r % 2 === 0) ? [1.25, 0.85, 0.90] : [0.85, 1.25, 0.90];
+                }
+                const wSum = weights.reduce((a, b) => a + b, 0);
+
+                let curX = x;
+                for (let c = 0; c < cols; c++) {
+                    const cw = (availW * weights[c]) / wSum;
+                    rects.push({ x: curX, y: ry, w: cw, h: rowH });
+                    curX += cw + gap;
+                }
+            }
+            return rects;
+        }
+
+        function computeProCollageRects(outerW, outerH, count, styleId, gap) {
+            const x = gap;
+            const y = gap;
+            const w = outerW - gap * 2;
+            const h = outerH - gap * 2;
+
+            if (count === 1 || styleId === 'balanced') {
+                return subdivideArea(x, y, w, h, count, gap, false);
+            }
+            if (styleId === 'mosaic') {
+                return subdivideArea(x, y, w, h, count, gap, true);
+            }
+            if (styleId === 'columns') {
+                return subdivideArea(x, y, w, h, count, gap, false);
+            }
+            if (styleId === 'hero-left') {
+                const leftRatio = count <= 3 ? 0.56 : 0.46;
+                const leftW = (w - gap) * leftRatio;
+                const rightW = w - gap - leftW;
+                return [
+                    { x, y, w: leftW, h },
+                    ...subdivideArea(x + leftW + gap, y, rightW, h, count - 1, gap, false)
+                ];
+            }
+            if (styleId === 'hero-top') {
+                const topRatio = count <= 3 ? 0.56 : 0.46;
+                const topH = (h - gap) * topRatio;
+                const botH = h - gap - topH;
+                return [
+                    { x, y, w, h: topH },
+                    ...subdivideArea(x, y + topH + gap, w, botH, count - 1, gap, false)
+                ];
+            }
+            if (styleId === 'center-focus') {
+                if (count === 2) return subdivideArea(x, y, w, h, 2, gap, false);
+                const centerW = (w - gap * 2) * 0.48;
+                const sideW = (w - gap * 2 - centerW) / 2;
+                const rem = count - 1;
+                const leftCount = Math.ceil(rem / 2);
+                const rightCount = rem - leftCount;
+                return [
+                    { x: x + sideW + gap, y, w: centerW, h },
+                    ...subdivideArea(x, y, sideW, h, leftCount, gap, false),
+                    ...subdivideArea(x + sideW + centerW + gap * 2, y, sideW, h, rightCount, gap, false)
+                ];
+            }
+            return subdivideArea(x, y, w, h, count, gap, false);
+        }
+
+        function renderCollageCanvas() {
+            if (!collageState.items.length) return;
+            const canvas = document.getElementById('collagePreviewCanvas');
+            renderCollageToTarget(canvas, HD_4K_EDGE);
+            document.getElementById('collageResolutionTag').textContent = `4K COLLAGE • ${canvas.width} × ${canvas.height} px`;
+        }
+
+        function renderCollageToTarget(canvas, maxEdge) {
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            const ratioObj = SOCIAL_RATIOS.find(r => r.id === collageState.ratioId) || SOCIAL_RATIOS[2];
+            const aspect = (ratioObj.w && ratioObj.h) ? (ratioObj.w / ratioObj.h) : 1;
+
+            let W, H;
+            if (aspect >= 1) { W = maxEdge; H = Math.round(maxEdge / aspect); }
+            else { H = maxEdge; W = Math.round(maxEdge * aspect); }
+
+            canvas.width = W;
+            canvas.height = H;
+            const baseUnit = Math.min(W, H);
+            const scaleFactor = baseUnit / 1000;
+
+            const bgObj = COLLAGE_BACKGROUNDS.find(b => b.id === collageState.bgId) || COLLAGE_BACKGROUNDS[0];
+            if (bgObj.grad) {
+                const grd = ctx.createLinearGradient(0, 0, W, H);
+                grd.addColorStop(0, bgObj.grad[0]);
+                grd.addColorStop(1, bgObj.grad[1]);
+                ctx.fillStyle = grd;
+            } else {
+                ctx.fillStyle = bgObj.fill || '#FFFFFF';
+            }
+            ctx.fillRect(0, 0, W, H);
+
+            const gap = Math.round(collageState.gapPx * scaleFactor);
+            const cornerR = Math.round(collageState.radiusPx * scaleFactor);
+            const rects = computeProCollageRects(W, H, collageState.items.length, collageState.styleId, gap);
+            const fObj = PRO_FILTERS.find(f => f.id === collageState.filterId) || PRO_FILTERS[0];
+
+            rects.forEach((r, idx) => {
+                const item = collageState.items[idx];
+                if (!item) return;
+
+                ctx.save();
+                roundRect(ctx, r.x, r.y, r.w, r.h, cornerR);
+                ctx.clip();
+
+                if (fObj.filter && fObj.filter !== 'none') ctx.filter = fObj.filter;
+
+                const img = item.img;
+                const isRot90 = item.rotationDeg === 90 || item.rotationDeg === 270;
+                const sW = isRot90 ? (img.naturalHeight || img.height) : (img.naturalWidth || img.width);
+                const sH = isRot90 ? (img.naturalWidth || img.width) : (img.naturalHeight || img.height);
+                const scale = Math.max(r.w / sW, r.h / sH);
+                const drawW = sW * scale;
+                const drawH = sH * scale;
+                const cx = r.x + r.w * 0.5 + item.panX * r.w;
+                const cy = r.y + r.h * 0.5 + item.panY * r.h;
+
+                ctx.translate(cx, cy);
+                ctx.rotate((item.rotationDeg * Math.PI) / 180);
+                ctx.scale(item.flipX ? -1 : 1, 1);
+                if (isRot90) ctx.drawImage(img, -drawH * 0.5, -drawW * 0.5, drawH, drawW);
+                else ctx.drawImage(img, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
+
+                ctx.filter = 'none';
+                if (fObj.tint) {
+                    ctx.fillStyle = fObj.tint;
+                    ctx.fillRect(-drawW, -drawH, drawW * 2, drawH * 2);
+                }
+                ctx.restore();
+            });
+
+            if (collageState.sigEnabled) {
+                const brand = document.getElementById('cInputBrand')?.value.trim() || 'অহিদুল ফটোগ্রাফি';
+                drawBlendedSingleSignature(ctx, { x: 0, y: 0, w: W, h: H }, baseUnit, brand, 45, collageState.sigPos, 0);
+            }
+        }
+
+        function downloadCollage4K() {
+            if (!collageState.items.length) return;
+            const c = document.createElement('canvas');
+            renderCollageToTarget(c, HD_4K_EDGE);
+            c.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.download = `Ohidul-Collage-${collageState.items.length}Photos-4K-${Date.now()}.png`;
+                a.href = url;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+                showToast('4K HD কোলাজ সফলভাবে সেভ হয়েছে!');
+            }, 'image/png', 1.0);
+        }
+
+
+        // =========================================================================
+        // 5. STUDIO MODE C: SMART AUTO BACKGROUND REMOVER ENGINE
+        // =========================================================================
+        const BG_BACKDROPS = [
+            { id: 'transparent', label: 'ট্রান্সপারেন্ট PNG', preview: 'checkerboard-bg' },
+            { id: 'white', label: 'পিওর হোয়াইট', preview: 'bg-white border border-gray-200', fill: '#FFFFFF' },
+            { id: 'orange-studio', label: 'স্টুডিও অরেঞ্জ', preview: 'bg-gradient-to-br from-orange-500 to-amber-500', grad: ['#FF5A00', '#F59E0B'] },
+            { id: 'royal-dark', label: 'রয়্যাল চারকোল', preview: 'bg-gradient-to-br from-slate-800 to-slate-950', grad: ['#1E293B', '#020617'] },
+            { id: 'sky-soft', label: 'সফট স্টুডিও ব্লু', preview: 'bg-gradient-to-br from-sky-100 to-indigo-200', grad: ['#E0F2FE', '#C7D2FE'] },
+            { id: 'bokeh-blur', label: 'পোর্ট্রেট ব্লার (Bokeh)', preview: 'bg-gradient-to-br from-amber-200 via-orange-100 to-slate-300', blur: true }
+        ];
+
+        const bgState = {
+            img: null,
+            maskCanvas: null,
+            backdropId: 'transparent',
+            subjectFilterId: 'none',
+            holdingOriginal: false
+        };
+
+        const bgRemoveFileInput = document.getElementById('bgRemoveFileInput');
+        function startBgRemoverPicker() {
+            bgRemoveFileInput.value = '';
+            bgRemoveFileInput.click();
+        }
+
+        bgRemoveFileInput.addEventListener('change', e => {
+            const file = e.target.files?.[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => initBgRemoverWithImage(img);
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function loadSampleBgRemoveDemo() {
+            const c = document.createElement('canvas');
+            c.width = 1200;
+            c.height = 1400;
+            const ctx = c.getContext('2d');
+
+            const bg = ctx.createLinearGradient(0, 0, c.width, c.height);
+            bg.addColorStop(0, '#E0F2FE');
+            bg.addColorStop(1, '#BAE6FD');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, c.width, c.height);
+
+            ctx.fillStyle = '#1E293B';
+            ctx.beginPath();
+            ctx.arc(600, 440, 175, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#FDBA74';
+            ctx.beginPath();
+            ctx.arc(600, 455, 140, 0, Math.PI * 2);
+            ctx.fill();
+
+            const coat = ctx.createLinearGradient(300, 640, 900, 1400);
+            coat.addColorStop(0, '#FF5A00');
+            coat.addColorStop(1, '#C2410C');
+            ctx.fillStyle = coat;
+            ctx.beginPath();
+            ctx.moveTo(240, 1400);
+            ctx.quadraticCurveTo(260, 720, 600, 710);
+            ctx.quadraticCurveTo(940, 720, 960, 1400);
+            ctx.fill();
+
+            const img = new Image();
+            img.onload = () => initBgRemoverWithImage(img);
+            img.src = c.toDataURL('image/png');
+        }
+
+        function initBgRemoverWithImage(img) {
+            bgState.img = img;
+            bgState.backdropId = 'transparent';
+            bgState.subjectFilterId = 'none';
+            navigateTo('pageBgRemover');
+            runSmartAutoBackgroundRemoval();
+        }
+
+        function renderBgStudioUI() {
+            document.getElementById('bgBackdropOptions').innerHTML = BG_BACKDROPS.map(b => `
+                <button type="button" onclick="selectBgBackdrop('${b.id}')"
+                    class="p-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${b.id === bgState.backdropId ? 'btn-orange' : 'btn-orange-soft'}">
+                    <span class="w-5 h-5 rounded-lg ${b.preview} shrink-0"></span>
+                    <span class="truncate">${b.label}</span>
+                </button>
+            `).join('');
+
+            const quickFilters = PRO_FILTERS.slice(0, 6);
+            document.getElementById('bgSubjectFilterGrid').innerHTML = quickFilters.map(f => `
+                <button type="button" onclick="setBgSubjectFilter('${f.id}')"
+                    class="p-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${f.id === bgState.subjectFilterId ? 'btn-orange' : 'btn-orange-soft'}">
+                    <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br ${f.swatch} shrink-0"></span>
+                    <span class="truncate">${f.label}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectBgBackdrop(id) {
+            bgState.backdropId = id;
+            renderBgStudioUI();
+            compositeBgResult();
+        }
+
+        function setBgSubjectFilter(id) {
+            bgState.subjectFilterId = id;
+            renderBgStudioUI();
+            compositeBgResult();
+        }
+
+        function showOriginalBgHold(hold) {
+            bgState.holdingOriginal = hold;
+            compositeBgResult();
+        }
+
+        function reprocessBgRemoval() {
+            const tol = document.getElementById('bgToleranceRange').value;
+            const feather = document.getElementById('bgFeatherRange').value;
+            document.getElementById('bgTolLabel').textContent = tol;
+            document.getElementById('bgFeatherLabel').textContent = `${feather}px`;
+            clearTimeout(window._bgReprocessTimer);
+            window._bgReprocessTimer = setTimeout(() => runSmartAutoBackgroundRemoval(true), 120);
+        }
+
+        function runSmartAutoBackgroundRemoval(silent = false) {
+            if (!bgState.img) return;
+            const overlay = document.getElementById('bgProcessingOverlay');
+            if (!silent) {
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+            }
+
+            setTimeout(() => {
+                const img = bgState.img;
+                const natW = img.naturalWidth || img.width;
+                const natH = img.naturalHeight || img.height;
+
+                const maxWork = 720;
+                const scale = Math.min(1, maxWork / Math.max(natW, natH));
+                const w = Math.max(32, Math.round(natW * scale));
+                const h = Math.max(32, Math.round(natH * scale));
+
+                const workC = document.createElement('canvas');
+                workC.width = w;
+                workC.height = h;
+                const wCtx = workC.getContext('2d');
+                wCtx.drawImage(img, 0, 0, w, h);
+                const imgData = wCtx.getImageData(0, 0, w, h);
+                const data = imgData.data;
+
+                const tolerance = parseInt(document.getElementById('bgToleranceRange')?.value || '34', 10);
+                const featherRadius = parseInt(document.getElementById('bgFeatherRange')?.value || '2', 10);
+
+                const borderSamples = [];
+                const step = Math.max(1, Math.floor(Math.min(w, h) / 60));
+                for (let x = 0; x < w; x += step) {
+                    borderSamples.push(x * 4);
+                    borderSamples.push(((h - 1) * w + x) * 4);
+                }
+                for (let y = 0; y < h; y += step) {
+                    borderSamples.push((y * w) * 4);
+                    borderSamples.push((y * w + (w - 1)) * 4);
+                }
+
+                const clusters = [];
+                borderSamples.forEach(idx => {
+                    const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+                    let found = false;
+                    for (let c of clusters) {
+                        if (Math.hypot(r - c.r, g - c.g, b - c.b) < 28) {
+                            c.r = (c.r * c.count + r) / (c.count + 1);
+                            c.g = (c.g * c.count + g) / (c.count + 1);
+                            c.b = (c.b * c.count + b) / (c.count + 1);
+                            c.count++;
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found && clusters.length < 12) {
+                        clusters.push({ r, g, b, count: 1 });
+                    }
+                });
+                clusters.sort((a, b) => b.count - a.count);
+                const topClusters = clusters.slice(0, 5);
+
+                const lum = new Float32Array(w * h);
+                for (let i = 0; i < w * h; i++) {
+                    const p = i * 4;
+                    lum[i] = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+                }
+
+                const edgeMag = new Float32Array(w * h);
+                for (let y = 1; y < h - 1; y++) {
+                    for (let x = 1; x < w - 1; x++) {
+                        const i = y * w + x;
+                        const gx = -lum[i - w - 1] + lum[i - w + 1] - 2 * lum[i - 1] + 2 * lum[i + 1] - lum[i + w - 1] + lum[i + w + 1];
+                        const gy = -lum[i - w - 1] - 2 * lum[i - w] - lum[i - w + 1] + lum[i + w - 1] + 2 * lum[i + w] + lum[i + w + 1];
+                        edgeMag[i] = Math.min(255, Math.hypot(gx, gy) * 0.25);
+                    }
+                }
+
+                function minBgDist(pIdx) {
+                    const r = data[pIdx], g = data[pIdx + 1], b = data[pIdx + 2];
+                    let best = 999;
+                    for (let c of topClusters) {
+                        const d = Math.hypot(r - c.r, g - c.g, b - c.b);
+                        if (d < best) best = d;
+                    }
+                    return best;
+                }
+
+                const bgMask = new Uint8Array(w * h);
+                const visited = new Uint8Array(w * h);
+                const queue = new Int32Array(w * h);
+                let head = 0, tail = 0;
+
+                const enqueue = (idx) => {
+                    if (!visited[idx]) {
+                        visited[idx] = 1;
+                        queue[tail++] = idx;
+                    }
+                };
+
+                for (let x = 0; x < w; x++) {
+                    enqueue(x);
+                    enqueue((h - 1) * w + x);
+                }
+                for (let y = 0; y < h; y++) {
+                    enqueue(y * w);
+                    enqueue(y * w + (w - 1));
+                }
+
+                const strictTol = tolerance * 1.35;
+                while (head < tail) {
+                    const idx = queue[head++];
+                    const p = idx * 4;
+                    const dist = minBgDist(p);
+                    const edgePenalty = edgeMag[idx] * 0.55;
+
+                    if (dist + edgePenalty <= strictTol) {
+                        bgMask[idx] = 1;
+                        const x = idx % w;
+                        const y = (idx / w) | 0;
+                        if (x > 0) enqueue(idx - 1);
+                        if (x < w - 1) enqueue(idx + 1);
+                        if (y > 0) enqueue(idx - w);
+                        if (y < h - 1) enqueue(idx + w);
+                    }
+                }
+
+                const primaryBg = topClusters[0];
+                if (primaryBg) {
+                    for (let y = 1; y < h - 1; y++) {
+                        for (let x = 1; x < w - 1; x++) {
+                            const idx = y * w + x;
+                            if (bgMask[idx] === 0) {
+                                const p = idx * 4;
+                                const d0 = Math.hypot(data[p] - primaryBg.r, data[p + 1] - primaryBg.g, data[p + 2] - primaryBg.b);
+                                if (d0 < tolerance * 0.62 && edgeMag[idx] < 16) {
+                                    bgMask[idx] = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                const alpha = new Float32Array(w * h);
+                for (let i = 0; i < w * h; i++) {
+                    alpha[i] = bgMask[i] ? 0 : 255;
+                }
+
+                if (featherRadius > 0) {
+                    const tempAlpha = new Float32Array(w * h);
+                    for (let y = 0; y < h; y++) {
+                        for (let x = 0; x < w; x++) {
+                            let sum = 0, cnt = 0;
+                            for (let dy = -featherRadius; dy <= featherRadius; dy++) {
+                                const ny = y + dy;
+                                if (ny < 0 || ny >= h) continue;
+                                for (let dx = -featherRadius; dx <= featherRadius; dx++) {
+                                    const nx = x + dx;
+                                    if (nx < 0 || nx >= w) continue;
+                                    sum += alpha[ny * w + nx];
+                                    cnt++;
+                                }
+                            }
+                            tempAlpha[y * w + x] = sum / cnt;
+                        }
+                    }
+                    for (let i = 0; i < w * h; i++) {
+                        data[i * 4 + 3] = Math.round(tempAlpha[i]);
+                    }
+                } else {
+                    for (let i = 0; i < w * h; i++) {
+                        data[i * 4 + 3] = Math.round(alpha[i]);
+                    }
+                }
+
+                wCtx.putImageData(imgData, 0, 0);
+
+                const maskC = document.createElement('canvas');
+                maskC.width = natW;
+                maskC.height = natH;
+                const mCtx = maskC.getContext('2d');
+                mCtx.imageSmoothingEnabled = true;
+                mCtx.imageSmoothingQuality = 'high';
+                mCtx.drawImage(workC, 0, 0, natW, natH);
+
+                bgState.maskCanvas = maskC;
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+                compositeBgResult();
+                if (!silent) showToast('স্মার্টভাবে ব্যাকগ্রাউন্ড রিমুভ হয়েছে!');
+            }, silent ? 10 : 320);
+        }
+
+        function compositeBgResult() {
+            if (!bgState.img) return;
+            const canvas = document.getElementById('bgRemoveCanvas');
+            renderBgRemovedToTarget(canvas, 1800);
+        }
+
+        function renderBgRemovedToTarget(canvas, maxEdge) {
+            const img = bgState.img;
+            const natW = img.naturalWidth || img.width;
+            const natH = img.naturalHeight || img.height;
+            const scale = Math.min(1, maxEdge / Math.max(natW, natH));
+            const W = Math.round(natW * scale);
+            const H = Math.round(natH * scale);
+
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            if (bgState.holdingOriginal || !bgState.maskCanvas) {
+                ctx.drawImage(img, 0, 0, W, H);
+                return;
+            }
+
+            const bdObj = BG_BACKDROPS.find(b => b.id === bgState.backdropId) || BG_BACKDROPS[0];
+
+            if (bdObj.blur) {
+                ctx.save();
+                ctx.filter = `blur(${Math.max(12, Math.round(Math.min(W, H) * 0.025))}px) brightness(0.95)`;
+                ctx.drawImage(img, -20, -20, W + 40, H + 40);
+                ctx.restore();
+            } else if (bdObj.grad) {
+                const grd = ctx.createLinearGradient(0, 0, W, H);
+                grd.addColorStop(0, bdObj.grad[0]);
+                grd.addColorStop(1, bdObj.grad[1]);
+                ctx.fillStyle = grd;
+                ctx.fillRect(0, 0, W, H);
+            } else if (bdObj.fill) {
+                ctx.fillStyle = bdObj.fill;
+                ctx.fillRect(0, 0, W, H);
+            }
+
+            const fObj = PRO_FILTERS.find(f => f.id === bgState.subjectFilterId) || PRO_FILTERS[0];
+            ctx.save();
+            if (fObj.filter && fObj.filter !== 'none') ctx.filter = fObj.filter;
+            ctx.drawImage(bgState.maskCanvas, 0, 0, W, H);
+            ctx.restore();
+        }
+
+        function downloadBgRemoved4K() {
+            if (!bgState.img || !bgState.maskCanvas) return;
+            const c = document.createElement('canvas');
+            renderBgRemovedToTarget(c, HD_4K_EDGE);
+            c.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.download = `Ohidul-BG-Removed-${bgState.backdropId}-${Date.now()}.png`;
+                a.href = url;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+                showToast('ব্যাকগ্রাউন্ড রিমুভড PNG সেভ হয়েছে!');
+            }, 'image/png', 1.0);
+        }
+
+        // =========================================================================
+        // 6. SYNTHETIC SAMPLE GENERATOR FOR INSTANT TESTING
+        // =========================================================================
+        function createSampleSceneCanvas(variant, w, h) {
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            const themes = [
+                { s1: '#334155', s2: '#cbd5e1', s3: '#fbbf24', w1: '#d97706', w2: '#1e293b', hill: '#365314' },
+                { s1: '#0f172a', s2: '#38bdf8', s3: '#fed7aa', w1: '#0284c7', w2: '#0f172a', hill: '#065f46' },
+                { s1: '#4c1d95', s2: '#f472b6', s3: '#fde68a', w1: '#be185d', w2: '#1e1b4b', hill: '#1e293b' },
+                { s1: '#1e3a8a', s2: '#93c5fd', s3: '#fef08a', w1: '#2563eb', w2: '#172554', hill: '#14532d' },
+                { s1: '#7c2d12', s2: '#fdba74', s3: '#fef3c7', w1: '#ea580c', w2: '#431407', hill: '#3f6212' },
+                { s1: '#064e3b', s2: '#6ee7b7', s3: '#fef9c3', w1: '#059669', w2: '#022c22', hill: '#1e293b' }
+            ];
+            const t = themes[variant % themes.length];
+            const sky = ctx.createLinearGradient(0, 0, 0, h * 0.55);
+            sky.addColorStop(0, t.s1);
+            sky.addColorStop(0.55, t.s2);
+            sky.addColorStop(1, t.s3);
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h);
+
+            const sunX = w * (0.3 + (variant % 3) * 0.22);
+            const sun = ctx.createRadialGradient(sunX, h * 0.35, 10, sunX, h * 0.35, Math.min(w, h) * 0.35);
+            sun.addColorStop(0, '#ffffff');
+            sun.addColorStop(0.25, '#fef08a');
+            sun.addColorStop(1, 'rgba(251, 146, 60, 0)');
+            ctx.fillStyle = sun;
+            ctx.fillRect(0, 0, w, h);
+
+            const water = ctx.createLinearGradient(0, h * 0.46, 0, h);
+            water.addColorStop(0, t.w1);
+            water.addColorStop(1, t.w2);
+            ctx.fillStyle = water;
+            ctx.fillRect(0, h * 0.46, w, h * 0.54);
+
+            ctx.fillStyle = t.hill;
+            ctx.beginPath();
+            ctx.moveTo(0, h * 0.44);
+            ctx.quadraticCurveTo(w * 0.42, h * 0.58, w * 0.56, h);
+            ctx.lineTo(0, h);
+            ctx.fill();
+            return c;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            startLiveClock();
+            const { line1, line2 } = formatReferenceDates(new Date());
+            document.getElementById('fInputDate1').value = line1;
+            document.getElementById('fInputDate2').value = line2;
+        });
+    </script>
+</body>
+</html>
